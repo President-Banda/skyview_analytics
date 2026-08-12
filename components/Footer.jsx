@@ -3,7 +3,7 @@ import React, { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import Footer_Image from './Images/Foooter'
 
-const FORM_ENDPOINT = 'https://formsubmit.co/ajax/6b4e89409e31ebc94dc27e22d7e56df8';
+const FORM_ENDPOINT = 'https://formsubmit.co/ajax/info@skyviewanalytics.dev';
 
 const serviceLinks = [
   "Web Hosting", "VPS & Cloud", "AI/ML Infrastructure",
