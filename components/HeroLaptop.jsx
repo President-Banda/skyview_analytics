@@ -51,6 +51,8 @@ export default function HeroLaptop({ children }) {
 
   const progress = useSpring(scrollYProgress, { stiffness: 190, damping: 28, skipInitialAnimation: true });
   const rotateX = useTransform(progress, [0, 0.3, 0.66, 0.98], [-163, -108, -22, 0]);
+  const coverVisibility = useTransform(() => rotateX.get() <= -90 ? 'visible' : 'hidden');
+  const displayOpacity = useTransform(rotateX, [-90, -72], [0, 1]);
   const scale = useTransform(progress, [0.82, 0.98], [1, 1.1]);
   const screenY = useTransform(progress, [0.82, 0.86, 0.98], ['0%', '5%', '27%']);
   const reflection = useTransform(progress, [0.3, 0.78], [0.28, 0]);
@@ -70,10 +72,10 @@ export default function HeroLaptop({ children }) {
             <LaptopDeck />
           </motion.div>
           <motion.div className={styles.screen} style={{ y: screenY, scale, rotateX }}>
-            <div className={styles.cover} aria-hidden="true">
+            <motion.div className={styles.cover} aria-hidden="true" style={{ visibility: coverVisibility }}>
               <Image src="/images/skyview-mark-engraved.svg" alt="" width={128} height={122} className={styles.coverLogo} />
-            </div>
-            <div className={styles.display}>
+            </motion.div>
+            <motion.div className={styles.display} style={{ opacity: displayOpacity }}>
               <span aria-hidden="true" className={styles.camera} />
               <div className={styles.artwork}>
                 <Image
@@ -86,7 +88,7 @@ export default function HeroLaptop({ children }) {
                 />
                 <motion.span aria-hidden="true" className={styles.reflection} style={{ opacity: reflection }} />
               </div>
-            </div>
+            </motion.div>
           </motion.div>
         </figure>
       </div>
