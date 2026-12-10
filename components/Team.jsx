@@ -23,6 +23,7 @@ const members = [
     name: 'Bright Ngongonda',
     role: 'Operations Manager',
     bio: 'Oversees daily operations, service delivery, and client support.',
+    linkedin: 'https://www.linkedin.com/in/bright-ngongonda/',
   },
   {
     Image: ChinsisiImage,

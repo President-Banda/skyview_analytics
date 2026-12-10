@@ -1,19 +1,16 @@
-import Image from 'next/image'
+import Image from 'next/image';
 
-const Bright_Image = () => {
+export default function BrightImage() {
   return (
-    
-        <Image
-        src="/images/bright.jpg" 
+    <div className="relative size-full overflow-hidden">
+      <Image
+        src="/images/bright-ngongonda.webp"
         alt="Bright Ngongonda"
-        width={80}
-        height={80}
-        className="size-20 object-cover"
-        >
-
-        </Image>
-    
-  )
+        width={640}
+        height={638}
+        sizes="147px"
+        className="absolute -left-[43%] -top-[23%] h-auto w-[184%] max-w-none"
+      />
+    </div>
+  );
 }
-
-export default Bright_Image
