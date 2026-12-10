@@ -1,5 +1,8 @@
 "use client";
 import { useState, useEffect } from 'react';
+import { motion } from 'motion/react';
+
+const waypointTransition = { type: 'spring', visualDuration: 0.26, bounce: 0 };
 
 const sections = [
   { id: 'hero',        label: 'Home'        },
@@ -42,13 +45,14 @@ export default function SectionNav() {
   const idleLabel = onDark ? 'text-slate-300' : 'text-slate-500';
 
   return (
-    <nav className="fixed right-5 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-end gap-4 min-[1600px]:flex" aria-label="Page sections">
+    <motion.nav layoutRoot className="fixed right-5 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-end gap-4 min-[1600px]:flex" aria-label="Page sections">
       {sections.map(({ id, label }) => {
         const isActive = active === id;
         return (
           <a
             key={id}
             href={`#${id}`}
+            data-section-magnet=""
             className="group flex items-center gap-2.5"
             aria-label={`Go to ${label}`}
             aria-current={isActive ? 'location' : undefined}
@@ -56,10 +60,18 @@ export default function SectionNav() {
             <span className={`text-xs font-semibold ${isActive ? activeLabel : `${idleLabel} opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100`}`}>
               {label}
             </span>
-            <span aria-hidden="true" className={`block size-2 shrink-0 rounded-full ${isActive ? 'bg-blue-600 ring-2 ring-blue-400/40' : 'bg-slate-300 group-hover:bg-slate-400'}`} />
+            <span aria-hidden="true" data-section-magnet-pin="" className="relative block size-2 shrink-0 rounded-full bg-slate-300 group-hover:bg-slate-400">
+              {isActive && (
+                <motion.span
+                  layoutId="active-section-waypoint"
+                  transition={waypointTransition}
+                  className={`absolute inset-0 rounded-full ring-2 ${onDark ? 'bg-sky-300 ring-sky-300/40' : 'bg-blue-600 ring-blue-400/40'}`}
+                />
+              )}
+            </span>
           </a>
         );
       })}
-    </nav>
+    </motion.nav>
   );
 }

@@ -3,7 +3,7 @@ import Image from 'next/image';
 export default function AlbertImage({ sizes }) {
   return (
     <Image
-      src="/images/albert-banda.webp"
+      src="/images/albert-banda-green-tie.webp"
       alt="Albert Banda"
       fill
       sizes={sizes}

@@ -1,20 +1,33 @@
 import { ChevronDown } from 'lucide-react';
+import Image from 'next/image';
 import { certifications, otherCredentials, trainingCountryCount } from '@/lib/credentials';
 import CultureCarousel from './CultureCarousel';
 import CultureTrace from './CultureTrace';
+import CredentialStack from './CredentialStack';
 import AlbertImage from './Images/Albert';
 import Team from './Team';
 import SocialLink from './SocialLink';
+
+const founderCredentials = [...certifications, ...otherCredentials];
 
 function CredentialList({ title, items }) {
   return (
     <div>
       <h4 className="mb-3 font-bold text-slate-900">{title}</h4>
       <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-        {items.map(({ name, issuer, type }) => (
-          <li key={name} className="rounded-xl border border-slate-200 bg-white p-4">
-            <p className="text-sm font-bold leading-snug text-slate-900">{name}</p>
-            <p className="mt-1 text-xs leading-relaxed text-slate-600">{issuer} · {type}</p>
+        {items.map(({ name, issuer, type, badge }) => (
+          <li key={name} className="flex items-start gap-3 rounded-xl border border-slate-200 bg-white p-4">
+            {badge && <Image src={badge.image} alt="" width={56} height={56} unoptimized className="size-12 shrink-0 object-contain sm:size-14" />}
+            <div className="min-w-0">
+              <p className="text-sm font-bold leading-snug text-slate-900">
+                {badge ? (
+                  <a href={badge.url} className="rounded-sm text-blue-800 underline decoration-blue-300 underline-offset-2 hover:decoration-current focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">
+                    {name}
+                  </a>
+                ) : name}
+              </p>
+              <p className="mt-1 text-xs leading-relaxed text-slate-600">{issuer} · {type}</p>
+            </div>
           </li>
         ))}
       </ul>
@@ -36,14 +49,14 @@ export default function Credentials() {
         <CultureTrace>
           <CultureCarousel />
 
-          <section className="subsection-divider" aria-labelledby="founder-heading">
+          <section id="founder-spotlight" className="subsection-divider" aria-labelledby="founder-heading">
             <h3 id="founder-heading" className="subsection-heading mb-5">Founder Spotlight</h3>
             <article data-reveal="" className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-              <div className="grid md:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:grid-cols-[minmax(0,21rem)_minmax(0,1fr)]">
-                <div className="relative aspect-[4/3] overflow-hidden bg-slate-800 md:aspect-auto md:min-h-[21rem]">
-                  <AlbertImage sizes="(min-width: 1024px) 336px, (min-width: 768px) 40vw, 100vw" />
+              <div className="grid sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)] lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.18fr)_minmax(0,1.1fr)]">
+                <div className="relative aspect-[4/3] overflow-hidden bg-slate-800 sm:aspect-auto sm:min-h-[21rem]">
+                  <AlbertImage sizes="(min-width: 1360px) 345px, (min-width: 1024px) 27vw, (min-width: 640px) 44vw, 100vw" />
                 </div>
-                <div className="flex flex-col justify-center p-5 sm:p-8 lg:p-10">
+                <div className="flex min-w-0 flex-col justify-center p-5 sm:p-7 xl:p-8">
                   <p className="mb-2 text-sm font-semibold text-blue-700">Founder, CEO and CTO</p>
                   <h4 className="text-3xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-4xl">Albert Banda</h4>
                   <p className="mt-3 max-w-xl text-pretty text-base leading-relaxed text-slate-600">
@@ -68,16 +81,17 @@ export default function Credentials() {
                     <SocialLink platform="linkedin" owner="Albert Banda" href="https://www.linkedin.com/in/albertbanda-tech/" />
                   </div>
                 </div>
+                <CredentialStack credentials={founderCredentials} />
               </div>
 
               <details id="credential-list" className="group border-t border-slate-200 bg-slate-50">
                 <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-2 px-5 py-3 text-sm font-bold text-blue-800 hover:bg-blue-50 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-600 sm:px-8 [&::-webkit-details-marker]:hidden">
-                  View Albert’s credentials
+                  View the full credential list
                   <ChevronDown aria-hidden="true" className="size-4 shrink-0 motion-safe:transition-transform group-open:rotate-180" />
                 </summary>
                 <div className="space-y-5 px-5 pb-5 sm:px-8 sm:pb-8">
                   <p className="text-sm text-slate-600">
-                    {certifications.length + otherCredentials.length} credentials across certifications, instructor recognition, and training.
+                    {founderCredentials.length} credentials across certifications, instructor recognition, and training.
                   </p>
                   <CredentialList title="AWS and Linux Foundation certifications" items={certifications} />
                   <CredentialList title="Additional credentials" items={otherCredentials} />

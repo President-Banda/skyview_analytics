@@ -11,11 +11,13 @@ import ScrollProgress from "@/components/ScrollProgress";
 import SectionNav   from "@/components/SectionNav";
 import BackToTop    from "@/components/BackToTop";
 import SectionReveals from "@/components/SectionReveals";
+import SectionMagnet from "@/components/SectionMagnet";
 
 export default function Home() {
   return (
     <div>
       <SectionReveals />
+      <SectionMagnet />
       <ScrollProgress />
       <SectionNav />
       <BackToTop />

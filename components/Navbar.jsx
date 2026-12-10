@@ -34,7 +34,7 @@ export default function Navbar() {
 
         <div className="hidden items-center gap-0.5 md:flex">
           {links.map(({ href, label }) => (
-            <a key={href} href={href} className="whitespace-nowrap rounded-lg px-2 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-blue-50 hover:text-blue-600 lg:px-3">
+            <a key={href} href={href} data-section-magnet="" className="whitespace-nowrap rounded-lg px-2 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-blue-50 hover:text-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 lg:px-3">
               {label}
             </a>
           ))}

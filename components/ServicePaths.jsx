@@ -22,7 +22,7 @@ export default function ServicePaths() {
                 <Icon aria-hidden="true" className="mt-1 size-6 text-blue-700 sm:mt-0" strokeWidth={1.7} />
                 <div>
                   <h3 className="text-xl font-extrabold leading-tight tracking-tight text-slate-900">
-                    <a href={`#${id}`} className="motion-link inline-flex items-center gap-2 rounded-sm hover:text-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600">
+                    <a href={`#${id}`} data-section-magnet="" className="motion-link inline-flex items-center gap-2 rounded-sm hover:text-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600">
                       {title}
                       <ArrowRight aria-hidden="true" className="motion-link-arrow size-4 shrink-0 text-blue-700" />
                     </a>
