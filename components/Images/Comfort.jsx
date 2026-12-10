@@ -1,7 +1,13 @@
+import Image from 'next/image';
+
 export default function ComfortImage() {
   return (
-    <div aria-hidden="true" className="flex size-full items-center justify-center bg-blue-50 text-xl font-bold text-blue-700">
-      CK
-    </div>
+    <Image
+      src="/images/comfort-kanene.webp"
+      alt="Comfort Kanene"
+      width={80}
+      height={80}
+      className="size-20 object-cover"
+    />
   );
 }

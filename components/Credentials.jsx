@@ -1,7 +1,8 @@
-import { ArrowDown, ArrowUpRight } from 'lucide-react';
+import { ArrowDown } from 'lucide-react';
 import { certifications, otherCredentials, trainingCountryCount } from '@/lib/credentials';
 import AlbertImage from './Images/Albert';
 import Team from './Team';
+import SocialLink from './SocialLink';
 
 function CredentialList({ title, items }) {
   return (
@@ -53,13 +54,9 @@ export default function Credentials() {
               <a href="#credential-list" className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-blue-600 px-3 text-sm font-semibold text-white hover:bg-blue-700">
                 View credentials <ArrowDown aria-hidden="true" className="size-4" />
               </a>
-              <div className="flex items-center gap-4">
-                <a href="https://www.credly.com/users/albert-banda" className="inline-flex min-h-10 items-center gap-1 text-sm font-semibold text-blue-700 hover:underline">
-                  Credly <ArrowUpRight aria-hidden="true" className="size-4" />
-                </a>
-                <a href="https://www.linkedin.com/in/albertbanda-tech/" className="inline-flex min-h-10 items-center gap-1 text-sm font-semibold text-blue-700 hover:underline">
-                  LinkedIn <ArrowUpRight aria-hidden="true" className="size-4" />
-                </a>
+              <div className="flex items-center gap-2">
+                <SocialLink platform="credly" owner="Albert Banda" href="https://www.credly.com/users/albert-banda" />
+                <SocialLink platform="linkedin" owner="Albert Banda" href="https://www.linkedin.com/in/albertbanda-tech/" />
               </div>
             </div>
           </div>
