@@ -2,6 +2,7 @@ import Navbar       from "@/components/Navbar";
 import Header, { HeroProof } from "@/components/Header";
 import ServicePaths from "@/components/ServicePaths";
 import Services     from "@/components/Services";
+import MediaGallery from "@/components/MediaGallery";
 import Credentials  from "@/components/Credentials";
 import ClientWork   from "@/components/ClientWork";
 import CoreValues   from "@/components/CoreValues";
@@ -22,11 +23,12 @@ export default function Home() {
       <main>
         <Header />
         <ServicePaths />
+        <CoreValues />
         <HeroProof />
         <Services />
+        <MediaGallery />
         <ClientWork />
         <Credentials />
-        <CoreValues />
       </main>
       <Footer />
     </div>

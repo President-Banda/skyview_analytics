@@ -1,4 +1,4 @@
-import { Instagram, Twitter } from 'lucide-react';
+import { Facebook, Instagram, Twitter } from 'lucide-react';
 
 function LinkedInIcon(props) {
   return (
@@ -8,11 +8,21 @@ function LinkedInIcon(props) {
   );
 }
 
+function TikTokIcon(props) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.9 2.9 0 1 1-2-2.76V9.4a6.34 6.34 0 1 0 5.45 6.27V8.74a8.24 8.24 0 0 0 4.82 1.55V6.84c-.36 0-.71-.05-1.05-.15Z" />
+    </svg>
+  );
+}
+
 const platforms = {
   linkedin: { Icon: LinkedInIcon, name: 'LinkedIn', colour: 'text-blue-700 hover:bg-blue-100' },
   twitter: { Icon: Twitter, name: 'Twitter', colour: 'text-sky-700 hover:bg-sky-100' },
   credly: { name: 'Credly', colour: 'text-orange-700 hover:bg-orange-100' },
   instagram: { Icon: Instagram, name: 'Instagram', colour: 'text-pink-700 hover:bg-pink-100' },
+  tiktok: { Icon: TikTokIcon, name: 'TikTok', colour: 'text-slate-900 hover:bg-slate-200' },
+  facebook: { Icon: Facebook, name: 'Facebook', colour: 'text-blue-700 hover:bg-blue-100' },
 };
 
 export default function SocialLink({ platform, owner, href, newTab }) {

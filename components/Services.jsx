@@ -2,7 +2,7 @@ import { ClipboardCheck, Radar, ScanSearch, ShieldCheck } from 'lucide-react';
 import Shared_Hosting_Image from './Images/Shared'
 import Vps_Hosting_Image from './Images/Vps'
 import Ml_Hosting_Image from './Images/Ml'
-import { LayoutGridDemo } from './LayOutGridDemo'
+import TrainingTopics from './TrainingTopics';
 import TrainingPackages from './TrainingPackages';
 import { serviceQuoteHref } from '@/lib/services';
 import { trainingCountryCount } from '@/lib/credentials';
@@ -314,21 +314,27 @@ const Services = () => {
         >
           {/* Training Header */}
           <div data-reveal="" className="mb-5">
-            <h3 className="subsection-heading">
-              Technical Training &amp; AWS Certification Packages
-            </h3>
+            <h3 className="subsection-heading">Technical Training</h3>
             <p className="section-intro max-w-2xl">
-              Compare your AWS exam preparation options, from practice questions to guided lessons and hands-on labs.
-              SkyView founder Albert Banda has taught AWS learners in {trainingCountryCount}+ countries.
+              Prepare for an AWS exam or book instructor-led training tailored to your team’s tools and experience.
             </p>
           </div>
 
-          <TrainingPackages />
-          <QuoteAction service="training">Request a training quote</QuoteAction>
-          <div className="mt-8 sm:mt-10">
-            <h4 className="mb-4 text-xl font-bold tracking-tight text-slate-900">Explore training topics</h4>
-            <LayoutGridDemo />
-          </div>
+          <section id="aws-certification-packages" aria-labelledby="aws-packages-heading" className="overflow-hidden rounded-2xl border border-blue-200 bg-blue-50/50">
+            <div data-reveal="" className="bg-slate-900 px-4 py-5 text-white sm:px-7 sm:py-7">
+              <h4 id="aws-packages-heading" className="text-balance text-2xl font-extrabold tracking-tight sm:text-3xl">AWS Certification Packages</h4>
+              <p className="mt-2 max-w-3xl text-pretty text-sm leading-relaxed text-slate-200 sm:text-base">
+                Compare four levels of exam preparation, from practice questions to guided lessons, exam vouchers and hands-on labs.
+                SkyView founder Albert Banda has taught AWS learners in {trainingCountryCount}+ countries.
+              </p>
+            </div>
+            <div className="p-3 sm:p-6">
+              <TrainingPackages />
+              <QuoteAction service="training">Request an AWS certification quote</QuoteAction>
+            </div>
+          </section>
+          <TrainingTopics />
+          <QuoteAction service="training">Request on-demand training</QuoteAction>
         </div>
 
         <section id="cybersecurity" aria-labelledby="cybersecurity-heading" className="subsection-divider">

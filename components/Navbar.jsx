@@ -6,6 +6,7 @@ import Logo from './Images/Logo';
 
 const links = [
   { href: '#services', label: 'Services' },
+  { href: '#media-gallery', label: 'Gallery' },
   { href: '#client-stories', label: 'Client Work' },
   { href: '#credentials', label: 'Expertise' },
   { href: '#team', label: 'Team' },

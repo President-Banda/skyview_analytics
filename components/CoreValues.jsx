@@ -57,7 +57,7 @@ const values = [
 ];
 
 const CoreValues = () => (
-  <section id="values" aria-labelledby="values-heading" className="site-section border-y border-slate-200 bg-slate-50">
+  <section id="values" aria-labelledby="values-heading" className="site-section border-b border-slate-200 bg-white">
     <div className="site-container">
 
       <div data-reveal=""

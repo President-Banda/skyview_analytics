@@ -4,11 +4,12 @@ import { useState, useEffect } from 'react';
 const sections = [
   { id: 'hero',        label: 'Home'        },
   { id: 'service-paths', label: 'Get Started' },
+  { id: 'values',      label: 'Values'      },
   { id: 'services',    label: 'Services'    },
+  { id: 'media-gallery', label: 'Gallery' },
   { id: 'client-stories', label: 'Client Work' },
   { id: 'credentials', label: 'Expertise' },
   { id: 'team',        label: 'Team'        },
-  { id: 'values',      label: 'Values'      },
   { id: 'contact',     label: 'Contact'     },
 ];
 
@@ -36,6 +37,10 @@ export default function SectionNav() {
 
   if (!visible) return null;
 
+  const onDark = active === 'media-gallery';
+  const activeLabel = onDark ? 'text-sky-300' : 'text-blue-600';
+  const idleLabel = onDark ? 'text-slate-300' : 'text-slate-500';
+
   return (
     <nav className="fixed right-5 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-end gap-4 min-[1600px]:flex" aria-label="Page sections">
       {sections.map(({ id, label }) => {
@@ -48,7 +53,7 @@ export default function SectionNav() {
             aria-label={`Go to ${label}`}
             aria-current={isActive ? 'location' : undefined}
           >
-            <span className={`text-xs font-semibold ${isActive ? 'text-blue-600' : 'text-slate-500 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100'}`}>
+            <span className={`text-xs font-semibold ${isActive ? activeLabel : `${idleLabel} opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100`}`}>
               {label}
             </span>
             <span aria-hidden="true" className={`block size-2 shrink-0 rounded-full ${isActive ? 'bg-blue-600 ring-2 ring-blue-400/40' : 'bg-slate-300 group-hover:bg-slate-400'}`} />

@@ -10,6 +10,8 @@ const AJAX_ENDPOINT = 'https://formsubmit.co/ajax/info@skyviewanalytics.dev';
 const companySocialLinks = [
   { platform: 'linkedin', href: 'https://www.linkedin.com/company/skyview-analytics-center/' },
   { platform: 'instagram', href: 'https://www.instagram.com/skyview_analytics_centre?igsh=cmw4ZTJ3YW9sOGNi' },
+  { platform: 'tiktok', href: 'https://www.tiktok.com/@skyview.analytics7' },
+  { platform: 'facebook', href: 'https://www.facebook.com/profile.php?id=61596480033932' },
 ];
 
 const Footer = () => {
