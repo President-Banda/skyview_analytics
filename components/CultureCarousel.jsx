@@ -85,7 +85,10 @@ export default function CultureCarousel() {
                   src={photo}
                   alt={alt}
                   fill
-                  sizes="(min-width: 1360px) 720px, (min-width: 1024px) 56vw, 100vw"
+                  sizes={selected
+                    ? '(min-width: 1360px) 720px, (min-width: 1024px) 56vw, 100vw'
+                    : '(min-width: 1360px) 300px, (min-width: 1024px) 24vw, 100vw'}
+                  loading="lazy"
                   className={`object-cover ${position}`}
                 />
               </motion.div>

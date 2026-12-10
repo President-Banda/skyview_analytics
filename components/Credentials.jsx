@@ -1,9 +1,8 @@
 import { ChevronDown } from 'lucide-react';
 import Image from 'next/image';
 import { certifications, otherCredentials, trainingCountryCount } from '@/lib/credentials';
-import CultureCarousel from './CultureCarousel';
 import CultureTrace from './CultureTrace';
-import CredentialStack from './CredentialStack';
+import { DeferredCredentials, DeferredCulture } from './DeferredHomepage';
 import AlbertImage from './Images/Albert';
 import Team from './Team';
 import SocialLink from './SocialLink';
@@ -47,7 +46,7 @@ export default function Credentials() {
         </div>
 
         <CultureTrace>
-          <CultureCarousel />
+          <DeferredCulture />
 
           <section id="founder-spotlight" className="subsection-divider" aria-labelledby="founder-heading">
             <h3 id="founder-heading" className="subsection-heading mb-5">Founder Spotlight</h3>
@@ -81,7 +80,7 @@ export default function Credentials() {
                     <SocialLink platform="linkedin" owner="Albert Banda" href="https://www.linkedin.com/in/albertbanda-tech/" />
                   </div>
                 </div>
-                <CredentialStack credentials={founderCredentials} />
+                <DeferredCredentials credentials={founderCredentials} />
               </div>
 
               <details id="credential-list" className="group border-t border-slate-200 bg-slate-50">

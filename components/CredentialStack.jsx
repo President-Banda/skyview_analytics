@@ -90,7 +90,7 @@ export default function CredentialStack({ credentials }) {
       aria-labelledby="founder-credentials-heading"
       aria-roledescription="carousel"
       onKeyDown={handleKeys}
-      className="flex min-w-0 flex-col justify-center border-t border-slate-200 bg-blue-50/70 p-4 sm:col-span-2 sm:p-6 lg:col-span-1 lg:border-l lg:border-t-0 xl:p-7"
+      className="flex w-full min-w-0 flex-col justify-center border-t border-slate-200 bg-blue-50/70 p-4 sm:p-6 lg:border-l lg:border-t-0 xl:p-7"
     >
       <h4 id="founder-credentials-heading" className="text-xl font-bold leading-tight tracking-tight text-neutral-900">Albert’s credentials</h4>
 

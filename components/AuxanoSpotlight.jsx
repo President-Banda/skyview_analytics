@@ -16,7 +16,7 @@ export default function AuxanoSpotlight() {
       </div>
 
       <div className="rounded-xl border border-white/20 bg-white/10 p-1.5 sm:p-2">
-        <div className="overflow-hidden rounded-lg bg-white">
+        <div className="aspect-[800/526] overflow-hidden rounded-lg bg-slate-200">
           <Image
             src="/images/auxano-farm.webp"
             alt="Auxano Farm’s homepage with a link to shop for farm products"
