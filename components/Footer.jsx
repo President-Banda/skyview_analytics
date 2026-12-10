@@ -293,7 +293,9 @@ const Footer = () => {
         </section>
       </div>
 
-      <FooterStrip socialLinks={companySocialLinks} />
+      <div className="site-container pb-4 sm:pb-6 lg:pb-8">
+        <FooterStrip socialLinks={companySocialLinks} />
+      </div>
     </div>
   );
 };

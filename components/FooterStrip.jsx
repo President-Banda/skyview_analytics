@@ -12,9 +12,9 @@ const footerLink = 'rounded-sm text-blue-100 hover:text-white hover:underline un
 
 export default function FooterStrip({ socialLinks }) {
   return (
-    <footer className="bg-gradient-to-br from-blue-900 via-slate-900 to-slate-950 text-white" aria-label="Site footer">
+    <footer className="overflow-hidden rounded-2xl bg-gradient-to-br from-blue-900 via-slate-900 to-slate-950 text-white" aria-label="Site footer">
       <div className="border-b border-white/15">
-        <div className="site-container grid grid-cols-2 gap-x-5 gap-y-6 pb-7 lg:grid-cols-[minmax(16rem,1.35fr)_minmax(0,1fr)_minmax(0,0.9fr)_minmax(14rem,1fr)] lg:gap-y-0 lg:pb-0">
+        <div className="grid grid-cols-2 gap-x-5 gap-y-6 pb-7 sm:px-3 lg:grid-cols-[minmax(16rem,1.35fr)_minmax(0,1fr)_minmax(0,0.9fr)_minmax(14rem,1fr)] lg:gap-y-0 lg:px-8 lg:pb-0">
           <div className="relative isolate col-span-2 overflow-hidden bg-[radial-gradient(ellipse_at_bottom_right,_rgb(var(--brand-blue)/0.24),_transparent_74%)] px-3 py-7 lg:col-span-1 lg:py-10 lg:pl-0">
             <a href="#hero" aria-label="SkyView Analytics Center home" className="inline-flex items-center gap-3 rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300">
               <svg aria-hidden="true" viewBox="872 743 256 243" className="size-10 shrink-0 fill-current text-blue-300 sm:size-12">
@@ -70,7 +70,7 @@ export default function FooterStrip({ socialLinks }) {
         </div>
       </div>
 
-      <div id="footer-meta" className="site-container flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3">
+      <div id="footer-meta" className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-3 py-3 sm:px-6 lg:px-8">
         <p className="min-w-28 flex-1 text-xs text-blue-100">&copy; {new Date().getFullYear()} SkyView Analytics Center</p>
         <ul aria-label="SkyView social media" className="flex flex-wrap gap-1.5 sm:gap-2">
           {socialLinks.map(({ platform, href }) => (
