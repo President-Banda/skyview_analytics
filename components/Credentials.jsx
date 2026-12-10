@@ -27,7 +27,7 @@ export default function Credentials() {
         <h2 id="expertise-heading" className="section-heading section-header">Expertise You Can Trust</h2>
 
         <article data-reveal="" className="mx-auto grid max-w-6xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm md:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:grid-cols-[minmax(0,23rem)_minmax(0,1fr)]">
-          <div className="relative aspect-[4/3] overflow-hidden bg-slate-800 sm:aspect-[16/9] md:aspect-auto md:min-h-[23rem]">
+          <div className="relative aspect-[4/3] overflow-hidden bg-slate-800 md:aspect-auto md:min-h-[23rem]">
             <AlbertImage sizes="(min-width: 1024px) 368px, (min-width: 768px) 40vw, 100vw" />
           </div>
           <div className="flex flex-col justify-center p-5 sm:p-8 lg:p-10">

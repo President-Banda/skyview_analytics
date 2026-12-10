@@ -1,19 +1,13 @@
-import Image from 'next/image'
+import Image from 'next/image';
 
-const Chinsisi_Image = () => {
+export default function ChinsisiImage() {
   return (
-    
-        <Image
-        src="/images/chinsisi.jpg" 
-        alt="Chinsisi Mollen"
-        width={80}
-        height={80}
-        className="size-20 object-cover"
-        >
-
-        </Image>
-    
-  )
+    <Image
+      src="/images/chinsisi-mollen.webp"
+      alt="Chinsisi Mollen"
+      width={80}
+      height={80}
+      className="size-20 object-cover"
+    />
+  );
 }
-
-export default Chinsisi_Image

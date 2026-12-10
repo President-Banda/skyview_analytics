@@ -4,7 +4,7 @@ const Richard_Image = () => {
   return (
     <div>
         <Image
-        src="/images/richard.png" 
+        src="/images/richard-malombe.webp"
         alt="Richard Malombe"
         width={80}
         height={80}
