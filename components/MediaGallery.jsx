@@ -5,11 +5,11 @@ import Image from 'next/image';
 import { ChevronDown, ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react';
 
 const photos = [
-  { file: 'dsc-6978.webp', alt: 'Attendees gathered for a group photo beneath a bicycle display' },
+  { file: 'training_one.jpg', alt: 'Workshop participants working on laptops in a classroom' },
   { file: 'dsc-6899.webp', alt: 'Albert Banda points to a chart during a live demonstration' },
   { file: 'dsc-6848.webp', alt: 'Audience members watching a presentation from the front row' },
   { file: 'dsc-6883.webp', alt: 'A live software demonstration seen from behind the audience' },
-  { file: 'training_one.jpg', alt: 'Workshop participants working on laptops in a classroom' },
+  { file: 'training_two.jpg', alt: 'Participants looking towards a screen in a training room' },
   { file: 'dsc-6572.webp', alt: 'Albert seated with a laptop beside a technology display' },
   { file: 'dsc-6741.webp', alt: 'Albert working at a laptop on a lectern' },
   { file: 'dsc-6784.webp', alt: 'A presentation screen showing an image of a dog' },
@@ -33,7 +33,7 @@ const photos = [
   { file: 'dsc-6977.webp', alt: 'A wide group portrait from the event' },
   { file: 'dsc-6984-2.webp', alt: 'Attendees gathering around a table of refreshments' },
   { file: 'dsc-6993-2.webp', alt: 'Two attendees chatting beside an illustrated wall' },
-  { file: 'training_two.jpg', alt: 'Participants looking towards a screen in a training room' },
+  { file: 'dsc-6978.webp', alt: 'Attendees gathered for a group photo beneath a bicycle display' },
   { file: 'training_three.jpg', alt: 'Workshop participants seated around a U-shaped table' },
   { file: 'training_four.jpg', alt: 'An instructor working through an example with a small group' },
 ];
