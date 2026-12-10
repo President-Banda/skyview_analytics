@@ -102,10 +102,7 @@ const Footer = () => {
         <div data-reveal=""
           className="section-header"
         >
-          <span className="inline-block px-3 py-1 text-xs font-semibold uppercase tracking-wider text-blue-600 bg-blue-50 rounded-full mb-4">
-            Get In Touch
-          </span>
-          <h2 className="section-heading">Contact Us Today</h2>
+          <h2 className="section-heading">Contact &amp; Quotes</h2>
           <p className="section-intro">
             Have a project in mind or need a tailored solution? We&apos;d love to hear from you.
           </p>

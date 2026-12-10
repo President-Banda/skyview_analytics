@@ -35,8 +35,8 @@ const members = [
 
 export default function Team() {
   return (
-    <section id="team" data-reveal="" aria-labelledby="team-heading" className="mx-auto mt-10 max-w-6xl sm:mt-12">
-      <h3 id="team-heading" className="mb-5 text-2xl font-extrabold tracking-tight text-slate-900">Meet the Team</h3>
+    <section id="team" data-reveal="" aria-labelledby="team-heading" className="subsection-divider">
+      <h3 id="team-heading" className="subsection-heading mb-5">Meet the Team</h3>
       <div className="grid gap-3 min-[360px]:grid-cols-2 lg:grid-cols-4 lg:gap-4">
         {members.map(({ Image, name, role, bio, linkedin }) => (
           <article key={name} className="flex flex-col items-center rounded-2xl border border-slate-200 bg-white p-4 text-center lg:p-5">

@@ -3,10 +3,10 @@ import { ArrowUpRight } from 'lucide-react';
 
 export default function AuxanoSpotlight() {
   return (
-    <article id="auxano-farm" aria-labelledby="auxano-farm-heading" data-reveal="" className="project-spotlight mt-6 grid items-center gap-6 overflow-hidden rounded-2xl bg-slate-900 p-5 text-white sm:p-8 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-10 lg:p-10">
+    <article id="auxano-farm" aria-labelledby="auxano-farm-heading" data-reveal="" className="project-spotlight grid items-center gap-6 overflow-hidden rounded-2xl bg-slate-900 p-5 text-white sm:p-8 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-10 lg:p-10">
       <div>
         <p className="text-xs font-bold uppercase tracking-wider text-emerald-200">Project spotlight</p>
-        <h4 id="auxano-farm-heading" className="mt-2 text-3xl font-extrabold tracking-tight lg:text-4xl">Auxano Farm</h4>
+        <h3 id="auxano-farm-heading" className="mt-2 text-2xl font-extrabold tracking-tight md:text-3xl">Auxano Farm</h3>
         <p className="mt-3 max-w-md text-pretty text-base leading-relaxed text-slate-200">
           SkyView built an online storefront where Auxano Farm customers can browse fresh produce and poultry and place orders.
         </p>

@@ -22,11 +22,11 @@ function CredentialList({ title, items }) {
 
 export default function Credentials() {
   return (
-    <section id="credentials" aria-labelledby="expertise-heading" className="site-section bg-slate-50">
+    <section id="credentials" aria-labelledby="expertise-heading" className="site-section bg-white">
       <div className="site-container">
         <h2 id="expertise-heading" className="section-heading section-header">Expertise You Can Trust</h2>
 
-        <article data-reveal="" className="mx-auto grid max-w-6xl overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm md:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:grid-cols-[minmax(0,23rem)_minmax(0,1fr)]">
+        <article data-reveal="" className="grid overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm md:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:grid-cols-[minmax(0,23rem)_minmax(0,1fr)]">
           <div className="relative aspect-[4/3] overflow-hidden bg-slate-800 md:aspect-auto md:min-h-[23rem]">
             <AlbertImage sizes="(min-width: 1024px) 368px, (min-width: 768px) 40vw, 100vw" />
           </div>
@@ -64,8 +64,8 @@ export default function Credentials() {
 
         <Team />
 
-        <div id="credential-list" className="mx-auto mt-12 max-w-6xl sm:mt-16">
-          <h3 className="text-2xl font-extrabold tracking-tight text-slate-900">Albert’s credentials</h3>
+        <div id="credential-list" className="subsection-divider">
+          <h3 className="subsection-heading">Albert’s credentials</h3>
           <p className="mb-6 mt-2 text-sm leading-relaxed text-slate-600">
             {certifications.length + otherCredentials.length} credentials earned across certifications, instructor recognition, and training.
           </p>

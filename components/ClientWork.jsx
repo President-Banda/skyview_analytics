@@ -2,6 +2,8 @@ import Dennis_Image    from './Images/Dennis'
 import MosesAvatar     from './Images/Moses'
 import Zakudimba_Logo  from './Images/Zakudimba'
 import WishVibeLogo    from './Images/WishVibe'
+import AuxanoSpotlight from './AuxanoSpotlight'
+import CropcareCaseStudy from './CropcareCaseStudy'
 
 const StarIcon = () => (
   <svg className="size-4 text-yellow-400 fill-yellow-400" viewBox="0 0 24 24">
@@ -30,25 +32,21 @@ const testimonials = [
   },
 ];
 
-const Testimonial = () => {
+export default function ClientWork() {
   return (
-    <section id="client-stories" aria-labelledby="client-stories-heading" className="site-section bg-slate-50">
+    <section id="client-stories" aria-labelledby="client-stories-heading" className="site-section border-y border-slate-200 bg-slate-50">
       <div className="site-container">
-
-        <div data-reveal=""
-          className="section-header"
-        >
-          <span className="inline-block px-3 py-1 text-xs font-semibold uppercase tracking-wider text-blue-600 bg-blue-50 rounded-full mb-4">
-            Client Stories
-          </span>
-          <h2 id="client-stories-heading" className="section-heading">
-            What Our Clients Say
-          </h2>
+        <div data-reveal="" className="section-header">
+          <h2 id="client-stories-heading" className="section-heading">Client Work &amp; Testimonials</h2>
         </div>
 
-        <div
-          className="grid gap-6 md:grid-cols-2"
-        >
+        <div className="space-y-6">
+          <CropcareCaseStudy />
+          <AuxanoSpotlight />
+        </div>
+
+        <h3 className="subsection-heading mb-5 mt-10 sm:mt-12">What Our Clients Say</h3>
+        <div className="grid gap-6 md:grid-cols-2">
           {testimonials.map(({ stars, Logo, quote, Avatar, name, role, rating }) => (
             <div
               key={name}
@@ -86,6 +84,4 @@ const Testimonial = () => {
       </div>
     </section>
   );
-};
-
-export default Testimonial;
+}

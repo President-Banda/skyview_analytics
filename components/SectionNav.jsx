@@ -3,9 +3,12 @@ import { useState, useEffect } from 'react';
 
 const sections = [
   { id: 'hero',        label: 'Home'        },
+  { id: 'service-paths', label: 'Get Started' },
   { id: 'services',    label: 'Services'    },
-  { id: 'credentials', label: 'Credentials' },
+  { id: 'client-stories', label: 'Client Work' },
+  { id: 'credentials', label: 'Expertise' },
   { id: 'team',        label: 'Team'        },
+  { id: 'values',      label: 'Values'      },
   { id: 'contact',     label: 'Contact'     },
 ];
 
@@ -14,28 +17,20 @@ export default function SectionNav() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const hit = entries
-          .filter(e => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (hit) setActive(hit.target.id);
-      },
-      { threshold: [0.2, 0.5] }
-    );
-
-    sections.forEach(({ id }) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
-
-    const onScroll = () => setVisible(window.scrollY > 200);
+    const targets = sections.map(({ id }) => document.getElementById(id)).filter(Boolean);
+    const onScroll = () => {
+      const readingLine = Math.max(96, window.innerHeight * 0.22);
+      const current = targets.findLast((target) => target.getBoundingClientRect().top <= readingLine);
+      setActive(current?.id ?? 'hero');
+      setVisible(window.scrollY > 200);
+    };
     window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
     onScroll();
 
     return () => {
-      observer.disconnect();
       window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
     };
   }, []);
 

@@ -57,16 +57,13 @@ const values = [
 ];
 
 const CoreValues = () => (
-  <section className="site-section bg-white">
+  <section id="values" aria-labelledby="values-heading" className="site-section border-y border-slate-200 bg-slate-50">
     <div className="site-container">
 
       <div data-reveal=""
         className="section-header"
       >
-        <span className="inline-block px-3 py-1 text-xs font-semibold uppercase tracking-wider text-blue-600 bg-blue-50 rounded-full mb-4">
-          Who We Are
-        </span>
-        <h2 className="section-heading">Our Core Values</h2>
+        <h2 id="values-heading" className="section-heading">Our Core Values</h2>
         <p className="section-intro">
           The principles that guide every project, every client relationship, and every line of code we write.
         </p>

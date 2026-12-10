@@ -1,5 +1,4 @@
 import { ClipboardCheck, Radar, ScanSearch, ShieldCheck } from 'lucide-react';
-import AuxanoSpotlight from './AuxanoSpotlight';
 import Shared_Hosting_Image from './Images/Shared'
 import Vps_Hosting_Image from './Images/Vps'
 import Ml_Hosting_Image from './Images/Ml'
@@ -213,17 +212,14 @@ function QuoteAction({ service, children }) {
 const Services = () => {
   return (
     
-    <section className="site-section bg-white" id="services">
+    <section className="site-section border-t border-slate-200 bg-white" id="services" aria-labelledby="services-heading">
       <div className="site-container">
 
         {/* Section header */}
         <div data-reveal=""
           className="section-header"
         >
-          <span className="inline-block px-3 py-1 text-xs font-semibold uppercase tracking-wider text-blue-600 bg-blue-50 rounded-full mb-4">
-            What We Offer
-          </span>
-          <h2 className="section-heading">Our Services</h2>
+          <h2 id="services-heading" className="section-heading">Our Services</h2>
           <p className="section-intro">
             We help organisations host applications, build software and systems, train technical teams, and assess security risks.
           </p>
@@ -232,12 +228,12 @@ const Services = () => {
         {/* ── Hosting Plans ── */}
         <div
           id="cloud-hosting" data-reveal=""
-          className="mb-8 sm:mb-10"
+          className="subsection-divider mb-8"
         >
           <h3 className="subsection-heading">
             Cloud Hosting &amp; Infrastructure Packages
           </h3>
-          <p className="section-intro mx-auto max-w-2xl text-center">
+          <p className="section-intro max-w-2xl">
             Choose managed web hosting, dedicated cloud servers, or infrastructure for AI and machine learning workloads.
           </p>
         </div>
@@ -300,29 +296,28 @@ const Services = () => {
         </div>
         <QuoteAction service="cloud-hosting">Request a cloud quote</QuoteAction>
 
-        <div id="development" className="mt-12 lg:mt-16">
+        <div id="development" className="subsection-divider">
           <div data-reveal="" className="mb-8">
             <h3 className="subsection-heading">Software &amp; Systems Development</h3>
-            <p className="section-intro mx-auto max-w-2xl text-center">
+            <p className="section-intro max-w-2xl">
               Choose the starting point that fits your project. We can help define the scope and design a solution around your users and operations.
             </p>
           </div>
           <ServiceCards services={additionalServices.filter(({ path }) => path === 'development')} className="md:grid-cols-3" />
-          <AuxanoSpotlight />
           <QuoteAction service="development">Request a development quote</QuoteAction>
         </div>
 
         {/* ── Training ── */}
         <div
           id="training"
-          className="mt-12 lg:mt-16"
+          className="subsection-divider"
         >
           {/* Training Header */}
           <div data-reveal="" className="mb-5">
             <h3 className="subsection-heading">
               Technical Training &amp; AWS Certification Packages
             </h3>
-            <p className="section-intro mx-auto max-w-2xl text-center">
+            <p className="section-intro max-w-2xl">
               Compare your AWS exam preparation options, from practice questions to guided lessons and hands-on labs.
               SkyView founder Albert Banda has taught AWS learners in {trainingCountryCount}+ countries.
             </p>
@@ -336,10 +331,10 @@ const Services = () => {
           </div>
         </div>
 
-        <section id="cybersecurity" aria-labelledby="cybersecurity-heading" className="mt-12 rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:p-8 lg:mt-16 lg:p-10">
+        <section id="cybersecurity" aria-labelledby="cybersecurity-heading" className="subsection-divider">
           <div data-reveal="" className="mb-6 max-w-2xl sm:mb-8">
-            <p className="mb-2 text-xs font-bold uppercase tracking-wider text-blue-700">Cybersecurity services</p>
-            <h3 id="cybersecurity-heading" className="text-balance text-2xl font-extrabold leading-tight tracking-tight text-slate-900 md:text-3xl">How secure is your system?</h3>
+            <h3 id="cybersecurity-heading" className="subsection-heading">Cybersecurity Services</h3>
+            <p className="mt-2 text-lg font-semibold text-blue-800">How secure is your system?</p>
             <p className="section-intro">
               Find where your applications and infrastructure are exposed, understand the business impact, and know which risks to address first.
             </p>
@@ -362,7 +357,7 @@ const Services = () => {
           <QuoteAction service="cybersecurity">Request a cybersecurity quote</QuoteAction>
         </section>
 
-        <div id="professional-services" className="mt-12 lg:mt-16">
+        <div id="professional-services" className="subsection-divider">
           <h3 className="subsection-heading mb-8">Other Professional Services</h3>
           <ServiceCards services={additionalServices.filter(({ path }) => !path)} className="sm:grid-cols-2 lg:grid-cols-4" />
         </div>
