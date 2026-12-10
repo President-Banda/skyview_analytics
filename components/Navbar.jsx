@@ -22,13 +22,13 @@ export default function Navbar() {
   return (
     <header className={`sticky top-0 z-50 border-b ${scrolled ? 'border-slate-100 bg-white/90 shadow-sm backdrop-blur-lg' : 'border-transparent bg-white'}`}>
       <nav aria-label="Main navigation" className="site-container flex h-20 items-center justify-between">
-        <a href="#hero" aria-label="SkyView Analytics Center home" className="relative h-16 w-36 shrink-0">
+        <a href="#hero" aria-label="SkyView Analytics Center home" className="relative h-16 w-36 shrink-0 lg:w-32 xl:w-36">
           <Logo className="h-full w-full" />
         </a>
 
         <div className="hidden items-center gap-0.5 lg:flex">
           {links.map(({ id, label }) => (
-            <a key={id} href={`#${id}`} data-section-magnet="" className="whitespace-nowrap rounded-lg px-2 py-2 text-sm font-medium text-neutral-600 transition-colors hover:bg-blue-50 hover:text-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 xl:px-3">
+            <a key={id} href={`#${id}`} data-section-magnet="" className="whitespace-nowrap rounded-lg px-1.5 py-2 text-sm font-medium text-neutral-600 transition-colors hover:bg-blue-50 hover:text-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 xl:px-3">
               {label}
             </a>
           ))}

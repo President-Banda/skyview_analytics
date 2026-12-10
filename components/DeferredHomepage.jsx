@@ -2,10 +2,12 @@
 
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { featuredLayouts, galleryGrid } from '@/lib/gallery-layouts';
+import affiliateStyles from './AffiliatesBarrel.module.css';
 
 const GalleryPhotos = lazy(() => import('./GalleryPhotos'));
 const CultureCarousel = lazy(() => import('./CultureCarousel'));
 const CredentialStack = lazy(() => import('./CredentialStack'));
+const AffiliatesBarrel = lazy(() => import('./AffiliatesBarrel'));
 
 function DeferredPanel({ children, className, placeholder }) {
   const panelRef = useRef(null);
@@ -81,4 +83,15 @@ export function DeferredCredentials({ credentials }) {
       <CredentialStack credentials={credentials} />
     </DeferredPanel>
   );
+}
+
+export function DeferredAffiliates() {
+  const placeholder = (
+    <div aria-hidden="true" className="overflow-hidden rounded-2xl border border-blue-200 bg-blue-100/80">
+      <div className={affiliateStyles.stage} />
+      <div className="min-h-40 bg-white" />
+    </div>
+  );
+
+  return <DeferredPanel placeholder={placeholder}><AffiliatesBarrel /></DeferredPanel>;
 }

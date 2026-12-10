@@ -1,0 +1,138 @@
+.stage {
+  --panel-width: clamp(9rem, 24vw, 15rem);
+  --panel-height: clamp(12rem, 30vw, 20rem);
+  --barrel-radius: calc(var(--panel-width) * 1.37);
+  position: relative;
+  height: clamp(19rem, 39vw, 29rem);
+  overflow: clip;
+  perspective: 1000px;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  background: radial-gradient(ellipse at 50% 45%, rgb(var(--brand-blue) / 55%), transparent 69%), rgb(var(--brand-ink));
+}
+
+.stage:active {
+  cursor: grabbing;
+}
+
+.camera,
+.axle,
+.barrel {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.camera {
+  transform: rotateX(-8deg);
+}
+
+.axle {
+  transform: translateZ(calc(-1 * var(--barrel-radius)));
+}
+
+.panel {
+  position: absolute;
+  top: calc(50% - var(--panel-height) / 2);
+  left: calc(50% - var(--panel-width) / 2);
+  width: var(--panel-width);
+  height: var(--panel-height);
+  transform: rotateY(var(--panel-angle)) translateZ(var(--barrel-radius));
+  transform-style: preserve-3d;
+  --panel-ink: 7 41 77;
+  --panel-blue: 32 118 220;
+}
+
+.panel:nth-child(3n + 2) {
+  --panel-blue: 21 84 157;
+}
+
+.panel:nth-child(3n) {
+  --panel-ink: 10 50 94;
+  --panel-blue: 27 101 189;
+}
+
+.face,
+.reverse {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 26%);
+  border-radius: 0.9rem;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.face {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  background: radial-gradient(ellipse at 46% 36%, rgb(var(--panel-blue)), rgb(var(--panel-ink)) 78%);
+  color: white;
+  box-shadow: 0 14px 34px rgb(0 0 0 / 25%);
+}
+
+.face:focus-visible {
+  outline: 3px solid #b1cff3;
+  outline-offset: 4px;
+}
+
+.mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  color: #d9e8f9;
+  background-image: repeating-radial-gradient(circle at center, transparent 0 21px, rgb(255 255 255 / 12%) 22px 23px, transparent 24px 34px);
+}
+
+.logo {
+  position: relative;
+  width: min(75%, 9rem);
+  height: 4.5rem;
+  padding: 0.6rem;
+  border-radius: 0.6rem;
+  background: white;
+  object-fit: contain;
+}
+
+.panelLabel {
+  display: flex;
+  min-height: 3.15rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.65rem 0.8rem;
+  border-top: 1px solid rgb(255 255 255 / 18%);
+  background: rgb(var(--brand-ink) / 80%);
+  font-size: clamp(0.85rem, 1.7vw, 1.15rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.reverse {
+  pointer-events: none;
+  transform: rotateY(180deg);
+  background: linear-gradient(140deg, rgb(var(--panel-blue) / 64%), rgb(var(--panel-ink)));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage {
+    cursor: auto;
+    touch-action: auto;
+  }
+
+  .camera,
+  .axle,
+  .barrel {
+    transform: none !important;
+  }
+
+  .panel {
+    transform: none;
+  }
+
+  .panel[data-active='false'],
+  .reverse {
+    display: none;
+  }
+}

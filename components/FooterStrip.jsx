@@ -6,6 +6,7 @@ const companyLinks = [
   { label: 'Cropcare case study', href: '#cropcare-case-study' },
   { label: 'Expertise', href: '#credentials' },
   { label: 'Our Team', href: '#team' },
+  { label: 'Affiliates', href: '#affiliates' },
 ];
 
 const footerLink = 'rounded-sm text-blue-100 hover:text-white hover:underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300';

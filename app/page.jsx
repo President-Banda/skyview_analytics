@@ -4,6 +4,7 @@ import ServicePaths from "@/components/ServicePaths";
 import Services     from "@/components/Services";
 import MediaGallery from "@/components/MediaGallery";
 import Credentials  from "@/components/Credentials";
+import Affiliates from "@/components/Affiliates";
 import ClientWork   from "@/components/ClientWork";
 import CoreValues   from "@/components/CoreValues";
 import Footer       from "@/components/Footer";
@@ -31,6 +32,7 @@ export default function Home() {
         <MediaGallery />
         <ClientWork />
         <Credentials />
+        <Affiliates />
       </main>
       <Footer />
     </div>
