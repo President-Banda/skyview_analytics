@@ -1,11 +1,10 @@
-"use client";
-import React from 'react'
-import { motion } from 'framer-motion'
 import Shared_Hosting_Image from './Images/Shared'
 import Vps_Hosting_Image from './Images/Vps'
 import Ml_Hosting_Image from './Images/Ml'
 import { LayoutGridDemo } from './LayOutGridDemo'
-import HostingPackages from './HostingPackages';
+import TrainingPackages from './TrainingPackages';
+import { serviceQuoteHref } from '@/lib/services';
+import { trainingCountryCount } from '@/lib/credentials';
 
 const CheckIcon = () => (
   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
@@ -81,117 +80,36 @@ const hostingPlans = [
   },
 ];
 
-const trainingPackages = [
-  {
-    id: 1,
-    name: "Certification Practice",
-    popular: false,
-    icon: (
-      <svg className="size-8 text-blue-600" fill="none" viewBox="0 0 24 24" strokeWidth={1.8} stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 0 0 2.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 0 0-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75 2.25 2.25 0 0 0-.1-.664m-5.8 0A2.251 2.251 0 0 1 13.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25ZM6.75 12h.008v.008H6.75V12Zm0 3h.008v.008H6.75V15Zm0 3h.008v.008H6.75V18Z" />
-      </svg>
-    ),
-    features: [
-      { label: "Practice exam questions" },
-      { label: "Detailed explanations" },
-      { label: "Exam strategies" },
-      { label: "Weak-area identification" },
-      { label: "Continuous coaching" },
-      { label: "Extensive practice sessions" },
-    ],
-    packageLabel: "Package 1",
-    useCase: "Perfect for self-learners who want to test their knowledge and identify gaps before taking the certification exam.",
-  },
-  {
-    id: 2,
-    name: "Certification Preparation",
-    popular: true,
-    icon: (
-      <svg className="size-8 text-blue-600" fill="none" viewBox="0 0 24 24" strokeWidth={1.8} stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M4.26 10.147a60.438 60.438 0 0 0-.491 6.347A48.62 48.62 0 0 1 12 20.904a48.62 48.62 0 0 1 8.232-4.41 60.46 60.46 0 0 0-.491-6.347m-15.482 0a50.636 50.636 0 0 0-2.658-.813A59.906 59.906 0 0 1 12 3.493a59.903 59.903 0 0 1 10.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.717 50.717 0 0 1 12 13.489a50.702 50.702 0 0 1 7.74-3.342M6.75 15a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm0 0v-3.675A55.378 55.378 0 0 1 12 8.443m-7.007 11.55A5.981 5.981 0 0 0 6.75 15.75v-1.5" />
-      </svg>
-    ),
-    features: [
-      { label: "Structured learning roadmap" },
-      { label: "Complete theory lessons" },
-      { label: "Service-by-service coverage" },
-      { label: "Exam blueprint & study plan" },
-      { label: "Architecture discussions" },
-      { label: "Knowledge checks" },
-    ],
-    packageLabel: "Package 2",
-    useCase: "Ideal for professionals seeking comprehensive guided preparation with structured lessons and expert-led instruction.",
-  },
-  {
-    id: 3,
-    name: "Certification Plus Voucher",
-    popular: false,
-    icon: (
-      <svg className="size-8 text-blue-600" fill="none" viewBox="0 0 24 24" strokeWidth={1.8} stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M16.5 6v.75m0 3v.75m0 3v.75m0 3v.75m-9-3h9M3.75 7.5h16.5m-16.5 3.75h16.5m-16.5 3.75h16.5m-16.5 3.75h16.5M6.75 21h10.5a2.25 2.25 0 0 0 2.25-2.25V5.25A2.25 2.25 0 0 0 17.25 3H6.75A2.25 2.25 0 0 0 4.5 5.25v13.5A2.25 2.25 0 0 0 6.75 21Z" />
-      </svg>
-    ),
-    features: [
-      { label: "AWS certification exam voucher" },
-      { label: "Exam registration guidance" },
-      { label: "Final readiness assessment" },
-      { label: "Test-day strategies & tips" },
-      { label: "Post-exam career guidance" },
-      { label: "Priority instructor support" },
-    ],
-    packageLabel: "Package 3",
-    useCase: "Best for committed learners ready to schedule their exam and gain official AWS certification with included voucher.",
-  },
-  {
-    id: 4,
-    name: "Premium Certification Experience",
-    popular: false,
-    icon: (
-      <svg className="size-8 text-blue-600" fill="none" viewBox="0 0 24 24" strokeWidth={1.8} stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 0 1 3 3h-15a3 3 0 0 1 3-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 0 1-.982-3.172M9.497 14.25a7.454 7.454 0 0 0 .981-3.172M5.25 4.236c-.982.143-1.954.317-2.916.52A6.003 6.003 0 0 0 7.73 9.728M5.25 4.236V4.5c0 2.108.966 3.99 2.48 5.228M5.25 4.236V2.721C7.456 2.41 9.71 2.25 12 2.25c2.291 0 4.545.16 6.75.47v1.516M7.73 9.728a6.726 6.726 0 0 0 2.748 1.35m8.272-6.842V4.5c0 2.108-.966 3.99-2.48 5.228m2.48-5.492a46.32 46.32 0 0 1 2.916.52 6.003 6.003 0 0 1-5.395 4.972m0 0a6.726 6.726 0 0 1-2.749 1.35m0 0a6.772 6.772 0 0 1-3.044 0" />
-      </svg>
-    ),
-    features: [
-      { label: "Hands-on labs" },
-      { label: "Demos" },
-      { label: "Practical assignments" },
-      { label: "Architecture walkthroughs" },
-      { label: "End-to-end project guidance" },
-      { label: "Instructor support" },
-      { label: "Revision sessions" },
-    ],
-    packageLabel: "Package 4",
-    useCase: "Designed for professionals seeking hands-on experience, personalized mentorship, and complete end-to-end certification journey.",
-  },
-];
-
 const additionalServices = [
   {
+    path: 'development',
     icon: (
       <svg className="size-6 text-blue-600" fill="none" viewBox="0 0 24 24" strokeWidth={1.8} stroke="currentColor">
         <path strokeLinecap="round" strokeLinejoin="round" d="M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 0 1 7.843 4.582M12 3a8.997 8.997 0 0 0-7.843 4.582m15.686 0A11.953 11.953 0 0 1 12 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0 1 21 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0 1 12 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 0 1 3 12c0-1.605.42-3.113 1.157-4.418" />
       </svg>
     ),
-    title: "Web Development",
-    description: "Responsive, high-performance websites and web applications — from landing pages and e-commerce to full-stack platforms built for growth.",
+    title: "Websites & E-commerce",
+    description: "Responsive websites for marketing, publishing, and selling online, from a company site to an online store.",
   },
   {
+    path: 'development',
     icon: (
       <svg className="size-6 text-indigo-600" fill="none" viewBox="0 0 24 24" strokeWidth={1.8} stroke="currentColor">
         <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
       </svg>
     ),
-    title: "Systems Design",
-    description: "End-to-end architecture for scalable, fault-tolerant systems — database schema, API design, microservices, load balancing, and disaster recovery.",
+    title: "Business Systems",
+    description: "Internal portals, workflow tools, and systems that connect your teams, data, and existing software.",
   },
   {
+    path: 'cybersecurity',
     icon: (
       <svg className="size-6 text-red-600" fill="none" viewBox="0 0 24 24" strokeWidth={1.8} stroke="currentColor">
         <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z" />
       </svg>
     ),
-    title: "Penetration Testing",
-    description: "Authorised security assessments to identify vulnerabilities before attackers do — web app pentests, network audits, and detailed remediation reports.",
+    title: "Security Assessments & Penetration Testing",
+    description: "Authorised assessments for applications and infrastructure, with a report that explains the findings, business impact, and recommended fixes.",
   },
   {
     icon: (
@@ -200,16 +118,17 @@ const additionalServices = [
       </svg>
     ),
     title: "IT Consultancy",
-    description: "Strategic technology consulting to align your IT infrastructure with business goals — cloud migration, architecture planning, and digital transformation.",
+    description: "Plan cloud migrations, design system architecture, and improve data systems as your operations grow.",
   },
   {
+    path: 'development',
     icon: (
       <svg className="size-6 text-violet-600" fill="none" viewBox="0 0 24 24" strokeWidth={1.8} stroke="currentColor">
         <path strokeLinecap="round" strokeLinejoin="round" d="M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3-4.5 16.5" />
       </svg>
     ),
-    title: "Software Development",
-    description: "Custom application development using modern frameworks — from MVPs to full-scale platforms built for performance, maintainability, and scalability.",
+    title: "Custom Applications",
+    description: "Customer-facing apps and web platforms, from a first release to an established product that needs room to grow.",
   },
   {
     icon: (
@@ -218,7 +137,7 @@ const additionalServices = [
       </svg>
     ),
     title: "IT Support",
-    description: "Responsive technical support for hardware, software, networks, and cloud environments — keeping your business running without interruption.",
+    description: "Technical support for hardware, software, networks, and cloud environments, including help with monitoring and recovery.",
   },
   {
     icon: (
@@ -237,79 +156,86 @@ const additionalServices = [
       </svg>
     ),
     title: "Automation",
-    description: "Workflow automation, scripting, and process orchestration — CI/CD pipelines, infrastructure-as-code, scheduled jobs, and RPA to eliminate manual overhead.",
+    description: "Reduce manual work with automated deployment pipelines, infrastructure as code, and scheduled jobs.",
   },
 ];
 
-const cardVariants = {
-  hidden: { opacity: 0, y: 40 },
-  show:   { opacity: 1, y: 0, transition: { duration: 0.55, ease: 'easeOut' } },
-};
+function ServiceCards({ services, className }) {
+  return (
+    <div
+      className={`grid gap-4 lg:gap-6 ${className}`}
+    >
+      {services.map(({ icon, title, description }) => (
+        <div
+          key={title}
+          className="rounded-2xl border border-slate-200 bg-white p-5 lg:p-6"
+        >
+          <div className="mb-4 flex size-11 items-center justify-center rounded-xl bg-slate-50" aria-hidden="true">{icon}</div>
+          <h4 className="mb-2 text-base font-bold text-slate-900">{title}</h4>
+          <p className="text-sm leading-relaxed text-slate-600">{description}</p>
+        </div>
+      ))}
+    </div>
+  );
+}
 
-const stagger = {
-  hidden: {},
-  show:   { transition: { staggerChildren: 0.1 } },
-};
+function QuoteAction({ service, children }) {
+  return (
+    <div className="mt-6 text-center">
+      <a href={serviceQuoteHref(service)} className="inline-flex min-h-11 items-center rounded-lg bg-blue-600 px-4 text-sm font-semibold text-white transition-colors hover:bg-blue-700">
+        {children}
+      </a>
+    </div>
+  );
+}
 
 const Services = () => {
   return (
     
-    <section className="bg-white py-16 lg:py-24" id="services">
-      <div className="max-w-[85rem] mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="site-section bg-white" id="services">
+      <div className="site-container">
 
         {/* Section header */}
-        <motion.div
-          className="max-w-2xl mx-auto text-center mb-8"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+        <div data-reveal=""
+          className="section-header"
         >
           <span className="inline-block px-3 py-1 text-xs font-semibold uppercase tracking-wider text-blue-600 bg-blue-50 rounded-full mb-4">
             What We Offer
           </span>
-          <h2 className="text-3xl font-extrabold text-slate-900 md:text-4xl">Our Services</h2>
-          <p className="mt-4 text-slate-600">
-            From reliable hosting to AI/ML infrastructure, web development, security testing,
-            and expert training — everything your business needs to scale with confidence.
+          <h2 className="section-heading">Our Services</h2>
+          <p className="section-intro">
+            We help organisations host applications, build software and systems, train technical teams, and assess security risks.
           </p>
-        </motion.div>
+        </div>
 
         {/* ── Hosting Plans ── */}
-        <motion.div
-          className="text-center mb-4"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+        <div
+          id="cloud-hosting" data-reveal=""
+          className="mb-8 sm:mb-10"
         >
-          <h3 className="text-3xl md:text-5xl font-extrabold text-slate-900">
-            Cloud Hosting &
+          <h3 className="subsection-heading">
+            Cloud Hosting &amp; Infrastructure Packages
           </h3>
-          <h3 className="text-3xl md:text-5xl font-extrabold text-blue-600">
-            Infrastructure Packages
-          </h3>
-        </motion.div>
+          <p className="section-intro mx-auto max-w-2xl text-center">
+            Choose managed web hosting, dedicated cloud servers, or infrastructure for AI and machine learning workloads.
+          </p>
+        </div>
 
         {/* Hosting Packages Grid */}
-        <div className="grid grid-cols-1 gap-x-6 gap-y-8 lg:grid-cols-3 mb-20 mt-12">
-          {hostingPlans.map((plan, idx) => (
-            <motion.div
+        <div className="grid gap-x-6 gap-y-8 md:grid-cols-3">
+          {hostingPlans.map((plan) => (
+            <div
               key={plan.title}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: idx * 0.1, duration: 0.5 }}
-              className={`relative rounded-xl bg-white p-6 ${
+              className={`relative rounded-2xl border bg-white p-5 lg:p-6 ${
                 plan.badge === 'Popular'
-                  ? 'border-2 border-blue-600 shadow-lg'
-                  : 'border border-slate-200'
+                  ? 'border-blue-600 ring-1 ring-blue-600'
+                  : 'border-slate-200'
               }`}
             >
               {/* Popular Badge */}
               {plan.badge === 'Popular' && (
                 <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                  <span className="inline-block px-4 py-1 rounded-full bg-blue-600 text-white text-xs font-bold uppercase tracking-wide">
+                  <span className="inline-block whitespace-nowrap rounded-full bg-blue-600 px-3 py-1 text-xs font-semibold text-white">
                     Most Popular
                   </span>
                 </div>
@@ -326,12 +252,12 @@ const Services = () => {
               <div className="mb-4 text-center">
                 <h4 className="text-xl font-bold text-slate-900 mb-2">{plan.title}</h4>
                 {plan.packageLabel && (
-                  <span className="inline-block text-[10px] font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded">
+                  <span className="inline-block rounded bg-blue-50 px-2 py-0.5 text-xs font-semibold text-blue-700">
                     {plan.packageLabel}
                   </span>
                 )}
                 {plan.useCase && (
-                  <p className="text-[11px] text-blue-600 leading-relaxed font-medium mt-3">
+                  <p className="mt-3 text-sm leading-relaxed text-slate-600">
                     {plan.useCase}
                   </p>
                 )}
@@ -342,153 +268,63 @@ const Services = () => {
                 {plan.features.map((f, i) => (
                   <li key={i} className="flex items-start gap-2">
                     <CheckIcon />
-                    <span className="text-sm text-slate-600 leading-tight">
+                    <span className="text-sm leading-snug text-slate-600">
                       {f.label}
                     </span>
                   </li>
                 ))}
               </ul>
-            </motion.div>
+            </div>
           ))}
         </div>
+        <QuoteAction service="cloud-hosting">Request a cloud quote</QuoteAction>
 
-        {/* ── Professional Services ── */}
-        <div className="mb-20">
-          <motion.h3
-            className="text-center text-xl font-bold text-slate-700 mb-8"
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-          >
-            Professional Services
-          </motion.h3>
-          <motion.div
-            className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
-            variants={stagger}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, margin: '-60px' }}
-          >
-            {additionalServices.map((svc) => (
-              <motion.div
-                key={svc.title}
-                variants={cardVariants}
-                className="group rounded-xl border border-gray-100 p-6 hover:border-blue-200 hover:shadow-md hover:-translate-y-1 transition-all bg-white"
-              >
-                <div className="size-11 rounded-xl bg-slate-50 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                  {svc.icon}
-                </div>
-                <h4 className="text-base font-bold text-slate-900 mb-2">{svc.title}</h4>
-                <p className="text-sm text-slate-500 leading-relaxed">{svc.description}</p>
-              </motion.div>
-            ))}
-          </motion.div>
+        <div id="development" data-reveal="" className="mt-12 lg:mt-16">
+          <h3 className="subsection-heading">Software &amp; Systems Development</h3>
+          <p className="section-intro mx-auto mb-8 max-w-2xl text-center">
+            Choose the starting point that fits your project. We can help define the scope and design a solution around your users and operations.
+          </p>
+          <ServiceCards services={additionalServices.filter(({ path }) => path === 'development')} className="md:grid-cols-3" />
+          <QuoteAction service="development">Request a development quote</QuoteAction>
         </div>
 
         {/* ── Training ── */}
-        <motion.div
+        <div
           id="training"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          className="mt-12 lg:mt-16"
         >
           {/* Training Header */}
-          <div className="text-center mb-4">
-            <h3 className="text-3xl md:text-5xl font-extrabold text-slate-900">
-              Technical Training &
+          <div data-reveal="" className="mb-5">
+            <h3 className="subsection-heading">
+              Technical Training &amp; AWS Certification Packages
             </h3>
-            <h3 className="text-3xl md:text-5xl font-extrabold text-blue-600">
-              AWS Certification Packages
-            </h3>
+            <p className="section-intro mx-auto max-w-2xl text-center">
+              Compare your AWS exam preparation options, from practice questions to guided lessons and hands-on labs.
+              SkyView founder Albert Banda has taught AWS learners in {trainingCountryCount}+ countries.
+            </p>
           </div>
 
-          {/* Global Badge */}
-          <motion.div
-            className="flex justify-center mb-4"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-          >
-            <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-xs font-bold uppercase tracking-wide text-blue-600">
-              <svg className="size-3" fill="currentColor" viewBox="0 0 16 16">
-                <path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/>
-              </svg>
-              Global
-            </span>
-          </motion.div>
+          <TrainingPackages />
+          <QuoteAction service="training">Request a training quote</QuoteAction>
+          <div className="mt-8 sm:mt-10">
+            <h4 className="mb-4 text-xl font-bold tracking-tight text-slate-900">Explore training topics</h4>
+            <LayoutGridDemo />
+          </div>
+        </div>
 
-          <p className="text-center text-slate-600 max-w-3xl mx-auto mb-12 text-xs">
-            Industry-aligned cloud and technology training programmes led by AWS-certified professionals.
-            Whether you&apos;re starting your cloud journey or advancing your ML/DevOps skills,
-            we have a course for you.
+        <div id="cybersecurity" data-reveal="" className="mx-auto mt-12 max-w-2xl lg:mt-16">
+          <h3 className="subsection-heading">How secure is your system?</h3>
+          <p className="section-intro mb-8 text-center">
+            Get a clearer view of where your organisation is exposed and which improvements to make first.
           </p>
+          <ServiceCards services={additionalServices.filter(({ path }) => path === 'cybersecurity')} />
+          <QuoteAction service="cybersecurity">Request a security assessment quote</QuoteAction>
+        </div>
 
-          {/* Training Packages Grid */}
-          <div className="grid grid-cols-1 gap-x-6 gap-y-8 lg:grid-cols-4 mb-12">
-            {trainingPackages.map((pkg, idx) => (
-              <motion.div
-                key={pkg.id}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.1, duration: 0.5 }}
-                className={`relative rounded-xl bg-white p-6 ${
-                  pkg.popular
-                    ? 'border-2 border-blue-600 shadow-lg'
-                    : 'border border-slate-200'
-                }`}
-              >
-                {/* Popular Badge */}
-                {pkg.popular && (
-                  <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                    <span className="inline-block px-4 py-1 rounded-full bg-blue-600 text-white text-xs font-bold uppercase tracking-wide">
-                      Most Popular
-                    </span>
-                  </div>
-                )}
-
-                {/* Icon */}
-                <div className="flex justify-center mb-4">
-                  <div className="size-16 rounded-xl bg-blue-50 flex items-center justify-center">
-                    {pkg.icon}
-                  </div>
-                </div>
-
-                {/* Package Header */}
-                <div className="mb-4 text-center">
-                  <h4 className="text-xl font-bold text-slate-900 mb-2">{pkg.name}</h4>
-                  {pkg.packageLabel && (
-                    <span className="inline-block text-[10px] font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded">
-                      {pkg.packageLabel}
-                    </span>
-                  )}
-                  {pkg.useCase && (
-                    <p className="text-[11px] text-blue-600 leading-relaxed font-medium mt-3">
-                      {pkg.useCase}
-                    </p>
-                  )}
-                </div>
-
-                {/* Features */}
-                <ul className="space-y-2.5">
-                  {pkg.features.map((feature, i) => (
-                    <li key={i} className="flex items-start gap-2">
-                      <CheckIcon />
-                      <span className="text-sm text-slate-600 leading-tight">
-                        {feature.label}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </motion.div>
-            ))}
-          </div>
-
-          <LayoutGridDemo />
-        </motion.div>
+        <div id="professional-services" className="mt-12 lg:mt-16">
+          <h3 className="subsection-heading mb-8">Other Professional Services</h3>
+          <ServiceCards services={additionalServices.filter(({ path }) => !path)} className="sm:grid-cols-2 lg:grid-cols-4" />
+        </div>
 
       </div>
     </section>

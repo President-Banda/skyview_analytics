@@ -5,10 +5,10 @@ const Chinsisi_Image = () => {
     
         <Image
         src="/images/chinsisi.jpg" 
-        alt="logo"
+        alt="Chinsisi Mollen"
         width={80}
         height={80}
-        className="rounded-lg size-20"
+        className="size-20 object-cover"
         >
 
         </Image>

@@ -1,5 +1,4 @@
 @import url('https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@400..800&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -7,7 +6,65 @@
 
 @layer base {
   html {
-    font-family: 'Wix Madefor Display', 'Inter', system-ui, sans-serif;
-    scroll-behavior: smooth;
+    font-family: 'Wix Madefor Display', system-ui, sans-serif;
+    scroll-padding-top: 5.75rem;
+  }
+}
+
+@layer components {
+  .site-container {
+    @apply mx-auto w-full max-w-[85rem] px-4 sm:px-6 lg:px-8;
+  }
+
+  .site-section {
+    @apply py-12 sm:py-16 lg:py-20;
+  }
+
+  .section-header {
+    @apply mx-auto mb-8 max-w-2xl text-center sm:mb-12;
+  }
+
+  .section-heading {
+    @apply text-balance text-3xl font-extrabold leading-tight tracking-tight text-slate-900 md:text-4xl;
+  }
+
+  .section-intro {
+    @apply mt-3 text-pretty text-base leading-relaxed text-slate-600;
+  }
+
+  .subsection-heading {
+    @apply text-balance text-center text-2xl font-bold leading-tight tracking-tight text-slate-900 md:text-3xl;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-reveal="entered"] {
+      animation: section-reveal 340ms ease-out;
+    }
+
+    .motion-link-arrow {
+      transition: transform 160ms ease-out;
+    }
+
+    .motion-link:focus-visible .motion-link-arrow {
+      transform: translateX(4px);
+    }
+
+    @media (hover: hover) {
+      .motion-link:hover .motion-link-arrow {
+        transform: translateX(4px);
+      }
+    }
+  }
+}
+
+@keyframes section-reveal {
+  from {
+    opacity: 0.72;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }

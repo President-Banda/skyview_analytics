@@ -1,240 +1,86 @@
-"use client";
-import { useEffect, useRef } from 'react';
-import {
-  motion,
-  useScroll, useTransform,
-  useMotionValue, useSpring,
-  animate, useInView,
-  useMotionTemplate,
-} from 'framer-motion';
+import { ArrowRight } from 'lucide-react';
+import { certifications, trainingCountryCount } from '@/lib/credentials';
 import HomeImage from './Images/HomeImage';
 
-// ── Animated counter ────────────────────────────────────────────────────────
-function Counter({ to, suffix = '', duration = 1.4 }) {
-  const wrapRef  = useRef(null);
-  const nodeRef  = useRef(null);
-  const isInView = useInView(wrapRef, { once: true });
+const stats = [
+  { value: certifications.length, label: 'AWS & Linux Foundation Certifications' },
+  { value: `${trainingCountryCount}+`, label: 'Countries Reached Through AWS Training' },
+  { value: 1, label: 'Client Certification' },
+  { value: 2021, label: 'Founded in Lilongwe, Malawi' },
+  { value: 'AWS', label: 'Champion Authorized Instructor' },
+];
 
-  useEffect(() => {
-    if (!isInView) return;
-    const node = nodeRef.current;
-    const ctrl = animate(0, to, {
-      duration,
-      ease: 'easeOut',
-      onUpdate(v) { if (node) node.textContent = Math.floor(v) + suffix; },
-    });
-    return () => ctrl.stop();
-  }, [isInView, to, suffix, duration]);
-
+export default function Header() {
   return (
-    <span ref={wrapRef}>
-      <span ref={nodeRef}>0{suffix}</span>
-    </span>
-  );
-}
-
-// ── Magnetic CTA button ──────────────────────────────────────────────────────
-function MagneticButton({ href, children, primary = false }) {
-  const ref = useRef(null);
-  const x   = useSpring(0, { stiffness: 350, damping: 22 });
-  const y   = useSpring(0, { stiffness: 350, damping: 22 });
-
-  function onMouseMove(e) {
-    const r = ref.current.getBoundingClientRect();
-    x.set((e.clientX - r.left - r.width  / 2) * 0.38);
-    y.set((e.clientY - r.top  - r.height / 2) * 0.38);
-  }
-  function onMouseLeave() { x.set(0); y.set(0); }
-
-  return (
-    <motion.a
-      ref={ref}
-      href={href}
-      style={{ x, y }}
-      onMouseMove={onMouseMove}
-      onMouseLeave={onMouseLeave}
-      whileTap={{ scale: 0.95 }}
-      className={
-        primary
-          ? 'inline-flex items-center gap-2 px-6 py-3 bg-blue-600 text-white text-sm font-semibold rounded-lg hover:bg-blue-700 transition-colors'
-          : 'inline-flex items-center gap-2 px-6 py-3 border border-slate-200 bg-white text-slate-700 text-sm font-semibold rounded-lg hover:bg-slate-50 hover:border-blue-300 transition-all'
-      }
-    >
-      {children}
-    </motion.a>
-  );
-}
-
-// ── Variants ─────────────────────────────────────────────────────────────────
-const fadeUp = {
-  hidden: { opacity: 0, y: 40 },
-  show:   { opacity: 1, y: 0, transition: { duration: 0.6, ease: 'easeOut' } },
-};
-const stagger = {
-  hidden: {},
-  show:   { transition: { staggerChildren: 0.13, delayChildren: 0.1 } },
-};
-const statVariant = {
-  hidden: { opacity: 0, scale: 0.8 },
-  show:   { opacity: 1, scale: 1, transition: { duration: 0.5, ease: 'backOut' } },
-};
-
-// ─────────────────────────────────────────────────────────────────────────────
-const Header = () => {
-  // Parallax: hero image drifts up 60 px over the first 600 px of scroll
-  const { scrollY } = useScroll();
-  const imageY = useTransform(scrollY, [0, 600], [0, -60]);
-
-  // Cursor spotlight on the hero section
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-  const spotBg = useMotionTemplate`radial-gradient(520px at ${mouseX}px ${mouseY}px, rgba(59,130,246,0.07), transparent 80%)`;
-
-  function onMouseMove(e) {
-    const rect = e.currentTarget.getBoundingClientRect();
-    mouseX.set(e.clientX - rect.left);
-    mouseY.set(e.clientY - rect.top);
-  }
-
-  return (
-    <section
-      id="hero"
-      className="relative overflow-hidden bg-white"
-      onMouseMove={onMouseMove}
-    >
-      {/* Cursor spotlight */}
-      <motion.div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-[5]"
-        style={{ background: spotBg }}
-      />
-
-      {/* Ambient gradient blobs */}
-      <div aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden pointer-events-none">
-        <motion.div
-          className="absolute -top-40 -right-32 w-[600px] h-[600px] rounded-full bg-blue-100 opacity-60 blur-3xl"
-          animate={{ scale: [1, 1.08, 1], opacity: [0.6, 0.75, 0.6] }}
-          transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
-        />
-        <motion.div
-          className="absolute bottom-0 -left-24 w-[400px] h-[400px] rounded-full bg-indigo-100 opacity-40 blur-3xl"
-          animate={{ scale: [1, 1.12, 1], opacity: [0.4, 0.55, 0.4] }}
-          transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut', delay: 2 }}
-        />
+    <section id="hero" className="relative isolate overflow-hidden bg-white">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+        <div className="absolute -right-32 -top-40 size-[600px] rounded-full bg-blue-100 opacity-60 blur-3xl" />
+        <div className="absolute -left-24 bottom-0 size-[400px] rounded-full bg-indigo-100 opacity-40 blur-3xl" />
       </div>
 
-      <div className="max-w-[85rem] mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
-        <div className="grid md:grid-cols-2 gap-10 lg:gap-20 items-center">
+      <div data-reveal="" className="site-container py-10 sm:py-12 lg:py-14">
+        <div className="grid items-center gap-8 md:grid-cols-2 lg:gap-12">
+          <div>
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3 py-1.5">
+              <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-blue-500" />
+              <span className="text-xs font-bold uppercase tracking-wide text-blue-700">Based in Lilongwe, Malawi</span>
+            </div>
 
-          {/* ── Left column ─────────────────────────────────────────────── */}
-          <motion.div variants={stagger} initial="hidden" animate="show">
+            <h1 className="text-balance text-4xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
+              Professional technology services{' '}
+              <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">for your organisation</span>
+            </h1>
 
-            <motion.div variants={fadeUp}
-              className="inline-flex items-center gap-2 px-3 py-1.5 bg-blue-50 border border-blue-200 rounded-full mb-6">
-              <span className="size-2 rounded-full bg-blue-500 animate-pulse flex-shrink-0" />
-              <span className="text-xs font-bold text-blue-700 uppercase tracking-wide">
-                Cloud · AI · IT Services — Est. 2021, Malawi
-              </span>
-            </motion.div>
+            <p className="mt-5 max-w-prose text-pretty text-base leading-relaxed text-slate-600 sm:text-lg">
+              SkyView Analytics Center provides cloud infrastructure, software development,
+              technical training, and cybersecurity services for organisations in Malawi and internationally.
+            </p>
 
-            <motion.h1 variants={fadeUp}
-              className="text-4xl font-extrabold text-slate-900 sm:text-5xl lg:text-6xl lg:leading-tight">
-              Cloud, AI &amp; IT Solutions for{' '}
-              <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
-                Your Digital Future
-              </span>
-            </motion.h1>
-
-            <motion.p variants={fadeUp}
-              className="mt-5 text-lg text-slate-600 leading-relaxed">
-              SkyView Analytics Center delivers enterprise-grade cloud hosting, AI/ML
-              infrastructure, and expert-led technical training — empowering businesses
-              and professionals across Malawi to thrive in the digital economy.
-            </motion.p>
-
-            <motion.div variants={fadeUp} className="mt-8 flex flex-wrap gap-3">
-              <MagneticButton href="#services" primary>
-                Explore Services
-                <svg className="size-4" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
-                </svg>
-              </MagneticButton>
-              <MagneticButton href="#credentials">
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href="#service-paths" className="motion-link inline-flex items-center gap-2 rounded-lg bg-blue-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600">
+                Explore Services <ArrowRight aria-hidden="true" className="motion-link-arrow size-4 shrink-0" />
+              </a>
+              <a href="#credentials" className="inline-flex items-center rounded-lg border border-slate-200 bg-white px-6 py-3 text-sm font-semibold text-slate-700 transition-colors hover:border-blue-300 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600">
                 View Credentials
-              </MagneticButton>
-            </motion.div>
+              </a>
+            </div>
+          </div>
 
-            {/* Stats bar with animated counters */}
-            <motion.div
-              variants={stagger}
-              className="mt-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 pt-8 border-t border-gray-100"
-            >
-              {[
-                { counter: true,  to: 14,   suffix: '+', label: ['AWS & Cloud', 'Certifications'] },
-                { counter: true,  to: 20,   suffix: '+', label: ['Course', 'Deliveries'] },
-                { counter: true,  to: 1,    suffix: '',  label: ['Client', 'Certification'] },
-                { counter: true,  to: 2021, suffix: '',  label: ['Founded in', 'Lilongwe, Malawi'] },
-                { counter: false, text: 'AWS',           label: ['Champion', 'Authorized Instructor'], blue: true },
-              ].map((stat, i) => (
-                <motion.div key={i} variants={statVariant}>
-                  <p className={`text-3xl font-extrabold ${stat.blue ? 'text-blue-600' : 'text-slate-900'}`}>
-                    {stat.counter
-                      ? <Counter to={stat.to} suffix={stat.suffix} />
-                      : stat.text}
-                  </p>
-                  <p className="text-xs text-slate-500 mt-1 leading-snug">
-                    {stat.label[0]}<br />{stat.label[1]}
-                  </p>
-                </motion.div>
-              ))}
-            </motion.div>
-          </motion.div>
-
-          {/* ── Right column — parallax image ─────────────────────────── */}
-          <motion.div
-            className="relative ms-4"
-            style={{ y: imageY }}
-            initial={{ opacity: 0, x: 60 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.3, ease: 'easeOut' }}
-          >
-            <div className="absolute inset-0 -z-[1] bg-gradient-to-tr from-blue-100 via-white/0 to-indigo-50
-              rounded-2xl mt-4 -mb-4 me-4 -ms-4 lg:mt-6 lg:-mb-6 lg:me-6 lg:-ms-6" />
+          <div className="relative hidden w-full max-w-[29rem] justify-self-end md:block">
+            <div aria-hidden="true" className="absolute inset-0 -z-[1] -mb-4 -ms-4 me-4 mt-4 rounded-2xl bg-gradient-to-tr from-blue-100 via-white/0 to-indigo-50 lg:-mb-6 lg:-ms-6 lg:me-6 lg:mt-6" />
             <HomeImage />
-          </motion.div>
+          </div>
         </div>
-
-        {/* Trusted-by strip */}
-        <motion.div
-          className="mt-12 pt-6 border-t border-gray-100"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.9, duration: 0.5 }}
-        >
-          <p className="text-xs font-semibold uppercase tracking-widest text-slate-400 text-center mb-4">
-            Trusted by
-          </p>
-          <motion.div
-            className="flex flex-wrap justify-center items-center gap-8 opacity-50"
-            initial="hidden"
-            animate="show"
-            variants={{ hidden: {}, show: { transition: { staggerChildren: 0.15, delayChildren: 1 } } }}
-          >
-            {['Zakudimba', 'Cropcare Malawi', 'WishVibe', 'Auxano Farms'].map((name, i) => (
-              <motion.span
-                key={name}
-                variants={{ hidden: { opacity: 0, y: 8 }, show: { opacity: 1, y: 0 } }}
-                className="text-base font-bold text-slate-600"
-              >
-                {name}
-                {i < 3 && <span className="text-gray-300 text-2xl select-none ml-8">·</span>}
-              </motion.span>
-            ))}
-          </motion.div>
-        </motion.div>
       </div>
     </section>
   );
-};
+}
 
-export default Header;
+export function HeroProof() {
+  return (
+    <section aria-label="SkyView experience and clients" className="bg-white">
+      <div data-reveal="" className="site-container py-7 sm:py-9">
+        <div className="grid grid-cols-2 gap-x-4 gap-y-5 border-b border-slate-100 pb-6 text-center sm:grid-cols-5 sm:pb-8">
+          {stats.map(({ value, label }) => (
+            <div key={label} className="last:col-span-2 sm:last:col-span-1">
+              <p className={`text-2xl font-extrabold tabular-nums sm:text-3xl ${value === 'AWS' ? 'text-blue-600' : 'text-slate-900'}`}>
+                {value}
+              </p>
+              <p className="mx-auto mt-1 max-w-40 text-balance text-xs leading-snug text-slate-600 sm:text-sm">{label}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-6 text-center">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-slate-500">Trusted by</p>
+          <div className="flex flex-wrap items-center justify-center gap-x-7 gap-y-2">
+            {['Zakudimba', 'Cropcare Malawi', 'WishVibe'].map((name) => (
+              <span key={name} className="text-sm font-semibold text-slate-600">{name}</span>
+            ))}
+            <a href="#auxano-farm" className="text-sm font-semibold text-slate-600 underline underline-offset-4 hover:text-blue-700">Auxano Farm</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

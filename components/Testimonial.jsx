@@ -1,11 +1,8 @@
-"use client";
-import React from 'react'
-import { motion } from 'framer-motion'
-import Chimwemwe_Image from './Images/Chimwemwe'
+import Image from 'next/image';
+import { ArrowUpRight } from 'lucide-react';
 import Dennis_Image    from './Images/Dennis'
 import MosesAvatar     from './Images/Moses'
 import Zakudimba_Logo  from './Images/Zakudimba'
-import CropCare        from './Images/CropCare'
 import WishVibeLogo    from './Images/WishVibe'
 
 const StarIcon = () => (
@@ -14,21 +11,7 @@ const StarIcon = () => (
   </svg>
 );
 
-const cardVariant = {
-  hidden: { opacity: 0, y: 36 },
-  show:   { opacity: 1, y: 0,  transition: { duration: 0.55, ease: 'easeOut' } },
-};
-
 const testimonials = [
-  {
-    stars: 5,
-    Logo: CropCare,
-    quote: "What I needed was simple — an endpoint with backend code and an underlying database, no management interface, no configuration and no emails. All I did was invite the team to the repo and they set it up for me in a few hours, fully functional.",
-    Avatar: Chimwemwe_Image,
-    name: "Chimwemwe Vinkhumbo",
-    role: "Mobile App Developer · Cropcare Malawi",
-    rating: "4.8",
-  },
   {
     stars: 5,
     Logo: Zakudimba_Logo,
@@ -41,7 +24,7 @@ const testimonials = [
   {
     stars: 5,
     Logo: WishVibeLogo,
-    quote: "Honestly, the website SkyView built for us looks even more beautiful than the likes of Meta. The attention to detail, the animations, the speed — everything exceeded what I thought was possible in Malawi. Absolutely world-class service.",
+    quote: "Honestly, the website SkyView built for us looks even more beautiful than the likes of Meta. The attention to detail, the animations, the speed: everything exceeded what I thought was possible in Malawi. Absolutely world-class service.",
     Avatar: MosesAvatar,
     name: "Moses Nyirenda",
     role: "Founder · WishVibe Platforms",
@@ -51,42 +34,33 @@ const testimonials = [
 
 const Testimonial = () => {
   return (
-    <section className="bg-slate-50 py-16 lg:py-20">
-      <div className="max-w-[85rem] mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="client-stories" aria-labelledby="client-stories-heading" className="site-section bg-slate-50">
+      <div className="site-container">
 
-        <motion.div
-          className="max-w-2xl mx-auto text-center mb-12"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+        <div data-reveal=""
+          className="section-header"
         >
           <span className="inline-block px-3 py-1 text-xs font-semibold uppercase tracking-wider text-blue-600 bg-blue-50 rounded-full mb-4">
             Client Stories
           </span>
-          <h2 className="text-3xl font-extrabold text-slate-900 md:text-4xl">
+          <h2 id="client-stories-heading" className="section-heading">
             What Our Clients Say
           </h2>
-        </motion.div>
+        </div>
 
-        <motion.div
-          className="grid md:grid-cols-2 xl:grid-cols-3 gap-6"
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, margin: '-60px' }}
-          variants={{ hidden: {}, show: { transition: { staggerChildren: 0.15 } } }}
+        <div
+          className="grid gap-6 md:grid-cols-2"
         >
           {testimonials.map(({ stars, Logo, quote, Avatar, name, role, rating }) => (
-            <motion.div
+            <div
               key={name}
-              variants={cardVariant}
-              className="bg-white rounded-2xl border border-gray-100 shadow-sm p-8 flex flex-col gap-6 hover:shadow-md transition-shadow"
+              className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 sm:p-6 flex flex-col gap-5 hover:shadow-md transition-shadow"
             >
               <div className="flex gap-0.5">
                 {[...Array(stars)].map((_, i) => <StarIcon key={i} />)}
               </div>
 
-              <div className="flex-shrink-0">
+              <div className="flex h-[4.5rem] shrink-0 items-center">
                 <Logo />
               </div>
 
@@ -94,8 +68,8 @@ const Testimonial = () => {
                 &ldquo;{quote}&rdquo;
               </blockquote>
 
-              <footer className="flex items-center gap-4 pt-4 border-t border-gray-100">
-                <div className="shrink-0 size-12 rounded-full overflow-hidden">
+              <footer className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 sm:gap-3 pt-4 border-t border-gray-100">
+                <div className="size-9 sm:size-12 rounded-full overflow-hidden">
                   <Avatar />
                 </div>
                 <div>
@@ -103,13 +77,35 @@ const Testimonial = () => {
                   <p className="text-sm text-slate-500">{role}</p>
                 </div>
                 <div className="ms-auto text-right">
-                  <p className="text-2xl font-extrabold text-slate-900">{rating}</p>
-                  <p className="text-xs text-slate-400">out of 5</p>
+                  <p className="text-xl font-extrabold tabular-nums text-slate-900">{rating}</p>
+                  <p className="text-xs text-slate-500">out of 5</p>
                 </div>
               </footer>
-            </motion.div>
+            </div>
           ))}
-        </motion.div>
+        </div>
+
+        <article id="auxano-farm" className="mt-6 grid overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm md:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]">
+          <div className="relative aspect-video bg-green-950 md:aspect-auto md:min-h-52">
+            <Image
+              src="/images/auxano-farm.webp"
+              alt=""
+              fill
+              sizes="(min-width: 768px) 320px, 100vw"
+              className="object-cover"
+            />
+          </div>
+          <div className="flex flex-col items-start justify-center p-5 sm:p-6 lg:p-8">
+            <p className="text-xs font-bold uppercase tracking-wide text-blue-700">Selected work · Web development</p>
+            <h3 className="mt-2 text-2xl font-extrabold tracking-tight text-slate-900">Auxano Farm</h3>
+            <p className="mt-2 max-w-prose text-sm leading-relaxed text-slate-600">
+              SkyView built a website for Auxano Farm to showcase its produce and poultry and help customers order online.
+            </p>
+            <a href="https://auxanofarm.online/" className="motion-link mt-4 inline-flex min-h-9 items-center gap-1.5 text-sm font-semibold text-blue-700 hover:underline">
+              Visit Auxano Farm <ArrowUpRight aria-hidden="true" className="motion-link-arrow size-4" />
+            </a>
+          </div>
+        </article>
 
       </div>
     </section>

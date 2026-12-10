@@ -5,10 +5,10 @@ const Richard_Image = () => {
     <div>
         <Image
         src="/images/richard.png" 
-        alt="logo"
+        alt="Richard Malombe"
         width={80}
         height={80}
-        className="rounded-lg size-20"
+        className="size-20 object-cover"
         >
 
         </Image>

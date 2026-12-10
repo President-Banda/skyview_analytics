@@ -5,10 +5,12 @@ const HomeImage = () => {
     <div>
         <Image
         src="/images/image.jpeg" 
-        alt="logo"
+        alt=""
         width={550}
         height={600}
-        className="rounded-lg"
+        sizes="(min-width: 1280px) 550px, (min-width: 768px) 48vw, 100vw"
+        preload
+        className="h-auto w-full rounded-lg"
         />
     </div>
   )

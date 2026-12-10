@@ -1,19 +1,13 @@
-import Image from 'next/image'
+import Image from 'next/image';
 
-const Albert_Image = () => {
+export default function AlbertImage({ sizes }) {
   return (
-    
-        <Image
-        src="/images/albert_e.png" 
-        alt="logo"
-        width={80}
-        height={80}
-        className="rounded-lg size-20"
-        >
-
-        </Image>
-    
-  )
+    <Image
+      src="/images/albert_headshot.jpg"
+      alt="Albert Banda"
+      fill
+      sizes={sizes}
+      className="object-cover object-top"
+    />
+  );
 }
-
-export default Albert_Image

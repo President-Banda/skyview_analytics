@@ -1,19 +1,7 @@
-import Image from 'next/image'
-
-const Comfort_Image = () => {
+export default function ComfortImage() {
   return (
-    <div>
-        <Image
-        src="/images/comfort.png" 
-        alt="Comfort Kanene"
-        width={80}
-        height={80}
-        className="rounded-lg size-20"
-        >
-
-        </Image>
+    <div aria-hidden="true" className="flex size-full items-center justify-center bg-blue-50 text-xl font-bold text-blue-700">
+      CK
     </div>
-  )
+  );
 }
-
-export default Comfort_Image

@@ -5,10 +5,10 @@ const CropCare = () => {
      <div>
         <Image
         src="/images/dark_green.png" 
-        alt="logo"
+        alt="Cropcare Malawi"
         width={120}
         height={100}
-        className="rounded-lg mb-2 mt-0"
+        className="h-auto w-auto max-h-24 max-w-28 rounded-lg object-contain"
         >
 
         </Image>

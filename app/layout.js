@@ -1,9 +1,9 @@
 import "./globals.css";
 
 export const metadata = {
-  title: "SkyView Analytics Center — Cloud, AI & IT Solutions",
+  title: "SkyView Analytics Center | Cloud, Software, Training & Cybersecurity",
   description:
-    "Enterprise-grade cloud hosting, AI/ML infrastructure, web development, pentesting, and expert technical training based in Lilongwe, Malawi.",
+    "Cloud infrastructure, software and systems development, technical training, and cybersecurity services for organisations in Malawi and internationally.",
 };
 
 export default function RootLayout({ children }) {
