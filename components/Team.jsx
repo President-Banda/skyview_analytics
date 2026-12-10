@@ -44,9 +44,9 @@ export default function Team() {
               <Image />
             </div>
             <div className="min-w-0">
-              <h4 className="text-lg font-extrabold leading-tight text-slate-900">{name}</h4>
-              <p className="mt-1 text-sm font-semibold text-blue-700">{role}</p>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">{bio}</p>
+              <h4 className="text-lg font-bold leading-tight text-neutral-900">{name}</h4>
+              <p className="mt-1 text-sm font-semibold text-neutral-700">{role}</p>
+              <p className="mt-2 text-sm leading-relaxed text-neutral-600">{bio}</p>
               <div className="mt-3 flex flex-wrap gap-2">
                 <SocialLink platform="linkedin" owner={name} href={linkedin} />
                 {!linkedin && <SocialLink platform="twitter" owner={name} />}

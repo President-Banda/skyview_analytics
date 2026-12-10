@@ -29,7 +29,7 @@ const slides = [
   },
 ];
 
-const arrowClass = 'inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-800 hover:border-blue-200 hover:bg-blue-50 hover:text-blue-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 motion-safe:transition-colors';
+const arrowClass = 'inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white text-neutral-800 hover:border-blue-200 hover:bg-blue-50 hover:text-blue-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 motion-safe:transition-colors';
 const cardTransition = { layout: { type: 'spring', visualDuration: 0.32, bounce: 0 } };
 
 export default function CultureCarousel() {
@@ -51,7 +51,7 @@ export default function CultureCarousel() {
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3 sm:mb-5">
         <h3 id="culture-heading" className="subsection-heading">How We Work</h3>
         <div className="flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 p-1">
-          <p aria-live="polite" aria-atomic="true" className="px-2 text-sm font-semibold tabular-nums text-slate-600">
+          <p aria-live="polite" aria-atomic="true" className="px-2 text-sm font-semibold tabular-nums text-neutral-600">
             {active + 1} / {slides.length}
             <span className="sr-only"> · {slides[active].title}</span>
           </p>
@@ -92,8 +92,8 @@ export default function CultureCarousel() {
               <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/65 to-slate-950/10" />
               <div aria-hidden="true" className={`absolute inset-0 bg-slate-950/25 motion-safe:transition-opacity ${selected ? 'opacity-0' : 'opacity-100'}`} />
               <motion.div layout="position" layoutDependency={active} transition={cardTransition} className="relative mt-auto w-full p-4 sm:p-6 lg:p-5">
-                <h4 className={`text-balance font-extrabold leading-tight tracking-tight ${selected ? 'text-2xl sm:text-3xl' : 'text-lg'}`}>{title}</h4>
-                {selected && <p className="culture-caption mt-2 max-w-lg text-pretty text-sm leading-relaxed text-slate-100 sm:text-base">{description}</p>}
+                <h4 className={`text-balance font-bold leading-tight tracking-tight ${selected ? 'text-2xl sm:text-3xl' : 'text-lg'}`}>{title}</h4>
+                {selected && <p className="culture-caption mt-2 max-w-lg text-pretty text-sm leading-relaxed text-neutral-100 sm:text-base">{description}</p>}
               </motion.div>
               <button
                 type="button"

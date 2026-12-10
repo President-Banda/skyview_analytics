@@ -1,27 +1,16 @@
 "use client";
 import { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
+import { homepageSections } from '@/lib/homepage-navigation';
 
 const waypointTransition = { type: 'spring', visualDuration: 0.26, bounce: 0 };
-
-const sections = [
-  { id: 'hero',        label: 'Home'        },
-  { id: 'service-paths', label: 'Get Started' },
-  { id: 'values',      label: 'Values'      },
-  { id: 'services',    label: 'Services'    },
-  { id: 'media-gallery', label: 'Gallery' },
-  { id: 'client-stories', label: 'Client Work' },
-  { id: 'credentials', label: 'Expertise' },
-  { id: 'team',        label: 'Team'        },
-  { id: 'contact',     label: 'Contact'     },
-];
 
 export default function SectionNav() {
   const [active,  setActive]  = useState('hero');
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const targets = sections.map(({ id }) => document.getElementById(id)).filter(Boolean);
+    const targets = homepageSections.map(({ id }) => document.getElementById(id)).filter(Boolean);
     const onScroll = () => {
       const readingLine = Math.max(96, window.innerHeight * 0.22);
       const current = targets.findLast((target) => target.getBoundingClientRect().top <= readingLine);
@@ -42,11 +31,11 @@ export default function SectionNav() {
 
   const onDark = active === 'media-gallery';
   const activeLabel = onDark ? 'text-blue-300' : 'text-blue-600';
-  const idleLabel = onDark ? 'text-slate-300' : 'text-slate-500';
+  const idleLabel = onDark ? 'text-neutral-300' : 'text-neutral-500';
 
   return (
     <motion.nav layoutRoot className="fixed right-5 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-end gap-4 min-[1600px]:flex" aria-label="Page sections">
-      {sections.map(({ id, label }) => {
+      {homepageSections.map(({ id, label }) => {
         const isActive = active === id;
         return (
           <a

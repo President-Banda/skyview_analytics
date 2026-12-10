@@ -11,7 +11,7 @@ export default function HeroHeading() {
 
   return (
     <div className="relative">
-      <h1 className="text-balance text-[clamp(1.75rem,8.5vw,2.25rem)] font-extrabold leading-tight tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
+      <h1 className="text-balance text-[clamp(1.75rem,8.5vw,2.25rem)] font-bold leading-tight tracking-tight text-neutral-950 sm:text-5xl lg:text-6xl">
         Professional technology services{' '}
         <span className="sr-only">for your organization</span>
         <picture id="hero-handwriting" aria-hidden="true" className="mt-1 block w-[calc(100%-3rem)] max-w-lg sm:mt-2 motion-reduce:w-full">

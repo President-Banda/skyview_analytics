@@ -92,7 +92,7 @@ function GlobalScene() {
       <span className="absolute h-[3.15rem] w-[72%] -rotate-[15deg] rounded-[50%] border border-blue-300/50" />
       <span className="absolute h-[4.7rem] w-[85%] -rotate-[15deg] rounded-[50%] border border-dashed border-blue-300/30" />
       <Globe2 size={90} strokeWidth={0.9} className={motion} />
-      <span className={`${motion} absolute left-[30%] top-[28%] grid size-7 place-items-center rounded-full bg-blue-300 text-slate-950 shadow-[0_0_15px_rgb(var(--brand-blue)/0.42)] [animation-delay:120ms]`}>
+      <span className={`${motion} absolute left-[30%] top-[28%] grid size-7 place-items-center rounded-full bg-blue-300 text-neutral-950 shadow-[0_0_15px_rgb(var(--brand-blue)/0.42)] [animation-delay:120ms]`}>
         <MapPin size={16} strokeWidth={2.2} />
       </span>
       <span className={`${motion} absolute right-[17%] top-[20%] rounded-full bg-blue-100/15 p-1.5 text-blue-200 [animation-delay:210ms]`}>
@@ -159,7 +159,7 @@ export default function CoreValues() {
               key={title}
               data-reveal=""
               data-reveal-detail=""
-              className={`min-w-0 overflow-hidden rounded-2xl border ${span} ${dark ? 'border-slate-800 bg-slate-900 text-white' : 'border-slate-200 bg-white text-slate-900'}`}
+              className={`min-w-0 overflow-hidden rounded-2xl border ${span} ${dark ? 'border-slate-800 bg-slate-900 text-white' : 'border-slate-200 bg-white text-neutral-900'}`}
             >
               <div
                 aria-hidden="true"
@@ -168,8 +168,8 @@ export default function CoreValues() {
                 <Scene />
               </div>
               <div className="p-4 sm:p-5 lg:px-6">
-                <h3 className="text-balance text-lg font-extrabold leading-tight tracking-tight sm:text-xl">{title}</h3>
-                <p className={`mt-2 text-sm leading-relaxed ${dark ? 'text-slate-300' : 'text-slate-600'}`}>{description}</p>
+                <h3 className="text-balance text-lg font-bold leading-tight tracking-tight sm:text-xl">{title}</h3>
+                <p className={`mt-2 text-sm leading-relaxed ${dark ? 'text-neutral-300' : 'text-neutral-600'}`}>{description}</p>
               </div>
             </li>
           ))}

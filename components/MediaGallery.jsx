@@ -95,7 +95,7 @@ export default function MediaGallery() {
       <div className="site-container">
         <div data-reveal="" className="section-header">
           <h2 id="gallery-heading" className="section-heading !text-white before:!bg-blue-400">Media Gallery</h2>
-          <p className="section-intro !text-slate-300">Live demos, training sessions, and the people who joined us.</p>
+          <p className="section-intro !text-neutral-300">Live demos, training sessions, and the people who joined us.</p>
         </div>
 
         <div data-reveal="" className="grid grid-cols-2 gap-2.5 sm:auto-rows-[14rem] sm:gap-4 md:grid-cols-12 md:grid-rows-[clamp(13rem,26vw,24rem)_clamp(10rem,17vw,16rem)]">
@@ -132,7 +132,7 @@ export default function MediaGallery() {
         className="fixed m-auto max-h-[calc(100dvh-1rem)] w-[calc(100%-1rem)] max-w-5xl rounded-2xl border border-slate-700 bg-slate-900 p-3 text-white shadow-2xl backdrop:bg-slate-950/85 sm:p-4"
       >
         <div className="mb-2 flex items-center justify-between gap-3">
-          <p aria-live="polite" className="pl-2 text-sm font-semibold tabular-nums text-slate-200">
+          <p aria-live="polite" className="pl-2 text-sm font-semibold tabular-nums text-neutral-200">
             {activePhoto && `Photo ${activeIndex + 1} of ${photos.length}`}
           </p>
           <button type="button" aria-label="Close photo viewer" onClick={() => dialogRef.current.close()} className={controlClass}>

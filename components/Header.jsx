@@ -23,12 +23,12 @@ export default function Header() {
         <div>
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3 py-1.5">
             <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-blue-500" />
-            <span className="text-xs font-bold uppercase tracking-wide text-blue-700">Based in Lilongwe, Malawi</span>
+            <span className="text-xs font-bold uppercase tracking-wide text-neutral-700">Based in Lilongwe, Malawi</span>
           </div>
 
           <HeroHeading />
 
-          <p className="mt-5 max-w-prose text-pretty text-base leading-relaxed text-slate-600 sm:text-lg">
+          <p className="mt-5 max-w-prose text-pretty text-base leading-relaxed text-neutral-600 sm:text-lg">
             SkyView Analytics Center provides cloud infrastructure, software development,
             technical training, and cybersecurity services for organisations in Malawi and internationally.
           </p>
@@ -37,7 +37,7 @@ export default function Header() {
             <a href="#service-paths" className="motion-link inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 sm:px-6">
               Explore Services <ArrowRight aria-hidden="true" className="motion-link-arrow size-4 shrink-0" />
             </a>
-            <a href="#credentials" className="inline-flex items-center rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 transition-colors hover:border-blue-300 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 sm:px-6">
+            <a href="#credentials" className="inline-flex items-center rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-neutral-700 transition-colors hover:border-blue-300 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 sm:px-6">
               View Our Expertise
             </a>
           </div>
@@ -54,21 +54,21 @@ export function HeroProof() {
         <div className="grid grid-cols-2 gap-x-4 gap-y-5 border-b border-slate-100 pb-6 text-center sm:grid-cols-5 sm:pb-8">
           {stats.map(({ value, label }) => (
             <div key={label} className="last:col-span-2 sm:last:col-span-1">
-              <p className={`text-2xl font-extrabold tabular-nums sm:text-3xl ${value === 'AWS' ? 'text-blue-600' : 'text-slate-900'}`}>
+              <p className={`text-2xl font-bold tabular-nums sm:text-3xl ${value === 'AWS' ? 'text-blue-600' : 'text-neutral-900'}`}>
                 {value}
               </p>
-              <p className="mx-auto mt-1 max-w-40 text-balance text-xs leading-snug text-slate-600 sm:text-sm">{label}</p>
+              <p className="mx-auto mt-1 max-w-40 text-balance text-xs leading-snug text-neutral-600 sm:text-sm">{label}</p>
             </div>
           ))}
         </div>
 
         <div className="mt-6 text-center">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-slate-500">Trusted by</p>
+          <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-neutral-500">Trusted by</p>
           <div className="flex flex-wrap items-center justify-center gap-x-7 gap-y-2">
             {['Zakudimba', 'Cropcare Malawi', 'WishVibe'].map((name) => (
-              <span key={name} className="text-sm font-semibold text-slate-600">{name}</span>
+              <span key={name} className="text-sm font-semibold text-neutral-600">{name}</span>
             ))}
-            <a href="#auxano-farm" className="text-sm font-semibold text-slate-600 underline underline-offset-4 hover:text-blue-700">Auxano Farm</a>
+            <a href="#auxano-farm" className="text-sm font-semibold text-neutral-600 underline underline-offset-4 hover:text-blue-700">Auxano Farm</a>
           </div>
         </div>
       </div>

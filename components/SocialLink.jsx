@@ -31,12 +31,12 @@ export default function SocialLink({ platform, owner, href, newTab }) {
   const buttonClass = `inline-flex h-11 shrink-0 items-center justify-center rounded-lg bg-slate-100 ${Icon ? 'w-11' : 'px-3'}`;
   const mark = Icon
     ? <Icon aria-hidden="true" className="size-5" />
-    : <span aria-hidden="true" className="text-base font-extrabold tracking-tight">{name}</span>;
+    : <span aria-hidden="true" className="text-base font-bold tracking-tight">{name}</span>;
 
   if (!href) {
     const placeholderLabel = `${label} (profile link pending)`;
     return (
-      <span role="link" aria-disabled="true" aria-label={placeholderLabel} title={placeholderLabel} className={`${buttonClass} cursor-default text-slate-500`}>
+      <span role="link" aria-disabled="true" aria-label={placeholderLabel} title={placeholderLabel} className={`${buttonClass} cursor-default text-neutral-500`}>
         {mark}
       </span>
     );

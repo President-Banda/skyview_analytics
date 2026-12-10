@@ -47,13 +47,13 @@ export default function ClientWork() {
             >
               <div className="flex items-center justify-between gap-3">
                 <Logo />
-                <p className="inline-flex shrink-0 items-center gap-1.5 text-sm font-bold tabular-nums text-slate-800">
+                <p className="inline-flex shrink-0 items-center gap-1.5 text-sm font-bold tabular-nums text-neutral-800">
                   <Star aria-hidden="true" className="size-4 fill-blue-400 text-blue-700" />
-                  {rating} <span className="font-normal text-slate-500">out of 5</span>
+                  {rating} <span className="font-normal text-neutral-500">out of 5</span>
                 </p>
               </div>
 
-              <blockquote className="flex-1 text-pretty text-lg font-medium leading-relaxed text-slate-800">
+              <blockquote className="flex-1 text-pretty text-lg font-medium leading-relaxed text-neutral-800">
                 <p>&ldquo;{quote}&rdquo;</p>
               </blockquote>
 
@@ -62,8 +62,8 @@ export default function ClientWork() {
                   <Avatar />
                 </div>
                 <div>
-                  <p className="font-bold text-slate-900">{name}</p>
-                  <p className="text-sm text-slate-500">{role}</p>
+                  <p className="font-bold text-neutral-900">{name}</p>
+                  <p className="text-sm text-neutral-500">{role}</p>
                 </div>
               </figcaption>
             </figure>

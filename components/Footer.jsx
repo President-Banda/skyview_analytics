@@ -118,7 +118,7 @@ const Footer = () => {
               <div
                 className="lg:col-span-2 lg:py-6"
               >
-                <p className="max-w-xl text-base font-medium text-slate-700 leading-relaxed">
+                <p className="max-w-xl text-base font-medium text-neutral-700 leading-relaxed">
                   Have a specific requirement or need a more tailored solution? Reach out and we&apos;ll
                   respond promptly with expert guidance.
                 </p>
@@ -126,7 +126,7 @@ const Footer = () => {
                 <div className="mt-8 space-y-3">
                   <div>
                     <a href="tel:+265887053883"
-                      className="text-2xl font-extrabold text-blue-600 hover:text-blue-700 transition-colors">
+                      className="text-2xl font-bold text-blue-600 hover:text-blue-700 transition-colors">
                       +265 887 053 883
                     </a>
                   </div>
@@ -139,7 +139,7 @@ const Footer = () => {
                         </svg>
                         e-mail
                       </span>
-                      <span className="text-sm text-slate-600 group-hover:text-blue-600 transition-colors">Albert Banda</span>
+                      <span className="text-sm text-neutral-600 group-hover:text-blue-600 transition-colors">Albert Banda</span>
                     </a>
                   </div>
                   <div>
@@ -155,7 +155,7 @@ const Footer = () => {
                       Chat on WhatsApp
                     </a>
                   </div>
-                  <address className="not-italic text-sm text-slate-500">
+                  <address className="not-italic text-sm text-neutral-500">
                     Area 47, Lilongwe, Malawi
                   </address>
                 </div>
@@ -192,8 +192,8 @@ const Footer = () => {
                         <path strokeLinecap="round" strokeLinejoin="round" d="m4.5 12.75 6 6 9-13.5" />
                       </svg>
                     </div>
-                    <h3 className="text-xl font-bold text-slate-900">Message Sent!</h3>
-                    <p className="text-slate-500 text-sm max-w-xs">
+                    <h3 className="text-xl font-bold text-neutral-900">Message Sent!</h3>
+                    <p className="text-neutral-500 text-sm max-w-xs">
                       Thanks for reaching out. We&apos;ll be in touch shortly at the email you provided.
                     </p>
                     <button
@@ -211,7 +211,7 @@ const Footer = () => {
                     className="space-y-4"
                   >
                     {status === 'error' && (
-                      <div role="alert" className="rounded-lg border border-slate-300 bg-slate-100 p-3 text-sm font-medium text-slate-900">
+                      <div role="alert" className="rounded-lg border border-slate-300 bg-slate-100 p-3 text-sm font-medium text-neutral-900">
                         We couldn&apos;t confirm delivery. Your details are still here. Try again or email{' '}
                         <a href="mailto:info@skyviewanalytics.dev" className="font-semibold underline">
                           info@skyviewanalytics.dev
@@ -219,12 +219,12 @@ const Footer = () => {
                       </div>
                     )}
 
-                    <h3 className="text-xl font-bold tracking-tight text-slate-900">Request a quote</h3>
+                    <h3 className="text-xl font-bold tracking-tight text-neutral-900">Request a quote</h3>
                     <div>
-                      <label htmlFor="quote-service" className="mb-1.5 block text-sm font-semibold text-slate-700">Service</label>
+                      <label htmlFor="quote-service" className="mb-1.5 block text-sm font-semibold text-neutral-700">Service</label>
                       <select
                         id="quote-service" name="service" value={service} onChange={handleServiceChange}
-                        className="w-full rounded-lg border border-slate-200 bg-white p-3 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-300"
+                        className="w-full rounded-lg border border-slate-200 bg-white p-3 text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-blue-300"
                       >
                         <option value="">General enquiry</option>
                         {servicePaths.map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
@@ -232,7 +232,7 @@ const Footer = () => {
                     </div>
 
                     <div>
-                      <label className="mb-1.5 block text-sm font-semibold text-slate-700" htmlFor="name">Full name</label>
+                      <label className="mb-1.5 block text-sm font-semibold text-neutral-700" htmlFor="name">Full name</label>
                       <input
                         name="name" id="name" type="text" autoComplete="name" pattern={'.*\\S.*'} required
                         className="w-full rounded-lg border border-slate-200 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-300 transition-shadow"
@@ -241,14 +241,14 @@ const Footer = () => {
 
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                       <div>
-                        <label className="mb-1.5 block text-sm font-semibold text-slate-700" htmlFor="email">Email address</label>
+                        <label className="mb-1.5 block text-sm font-semibold text-neutral-700" htmlFor="email">Email address</label>
                         <input
                           name="email" id="email" type="email" autoComplete="email" required
                           className="w-full rounded-lg border border-slate-200 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-300 transition-shadow"
                         />
                       </div>
                       <div>
-                        <label className="mb-1.5 block text-sm font-semibold text-slate-700" htmlFor="phone">Phone (optional)</label>
+                        <label className="mb-1.5 block text-sm font-semibold text-neutral-700" htmlFor="phone">Phone (optional)</label>
                         <input
                           name="phone" id="phone" type="tel" autoComplete="tel"
                           className="w-full rounded-lg border border-slate-200 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-300 transition-shadow"
@@ -257,7 +257,7 @@ const Footer = () => {
                     </div>
 
                     <div>
-                      <label className="mb-1.5 block text-sm font-semibold text-slate-700" htmlFor="message">Project details</label>
+                      <label className="mb-1.5 block text-sm font-semibold text-neutral-700" htmlFor="message">Project details</label>
                       <textarea
                         name="message" id="message" rows="4" required
                         onInput={(event) => event.currentTarget.setCustomValidity('')}
@@ -305,9 +305,9 @@ const Footer = () => {
             <div className="lg:col-span-3">
               <div className="grid grid-cols-1 gap-8 sm:grid-cols-3">
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-widest text-slate-400 mb-1">Call us</p>
+                  <p className="text-xs font-semibold uppercase tracking-widest text-neutral-600 mb-1">Call us</p>
                   <a href="tel:+265887053883"
-                    className="block text-xl font-bold text-slate-900 hover:text-blue-600 transition-colors">
+                    className="block text-xl font-bold text-neutral-900 hover:text-blue-600 transition-colors">
                     +265 887 053 883
                   </a>
                   <a href="mailto:info@skyviewanalytics.dev"
@@ -318,37 +318,37 @@ const Footer = () => {
                       </svg>
                       e-mail
                     </span>
-                    <span className="text-xs text-slate-500 group-hover:text-blue-600 transition-colors">Albert Banda</span>
+                    <span className="text-xs text-neutral-500 group-hover:text-blue-600 transition-colors">Albert Banda</span>
                   </a>
-                  <ul className="mt-3 space-y-1 text-sm text-slate-500">
+                  <ul className="mt-3 space-y-1 text-sm text-neutral-500">
                     <li>Mon – Fri: 8 am – 5 pm</li>
                     <li>Sat – Sun: 9 am – 3 pm</li>
                   </ul>
                 </div>
 
                 <div>
-                  <p className="font-semibold text-slate-900 mb-4">Services</p>
+                  <p className="font-semibold text-neutral-900 mb-4">Services</p>
                   <ul className="space-y-2 text-sm">
                     {servicePaths.map(({ id, label }) => (
                       <li key={id}>
-                        <a href={`#${id}`} className="text-slate-500 hover:text-blue-600 transition-colors">{label}</a>
+                        <a href={`#${id}`} className="text-neutral-500 hover:text-blue-600 transition-colors">{label}</a>
                       </li>
                     ))}
-                    <li><a href="#professional-services" className="text-slate-500 hover:text-blue-600 transition-colors">Other professional services</a></li>
+                    <li><a href="#professional-services" className="text-neutral-500 hover:text-blue-600 transition-colors">Other professional services</a></li>
                   </ul>
                 </div>
 
                 <div>
-                  <p className="font-semibold text-slate-900 mb-4">Company</p>
+                  <p className="font-semibold text-neutral-900 mb-4">Company</p>
                   <ul className="space-y-2 text-sm">
                     {[
                       { label: "About SkyView", href: "#hero" },
                       { label: "Cropcare case study", href: "#cropcare-case-study" },
-                      { label: "Our Team",    href: "#team" },
                       { label: "Expertise", href: "#credentials" },
+                      { label: "Our Team", href: "#team" },
                     ].map(item => (
                       <li key={item.label}>
-                        <a href={item.href} className="text-slate-500 hover:text-blue-600 transition-colors">
+                        <a href={item.href} className="text-neutral-500 hover:text-blue-600 transition-colors">
                           {item.label}
                         </a>
                       </li>
@@ -365,7 +365,7 @@ const Footer = () => {
               </div>
 
               <div className="mt-8 border-t border-slate-100 pt-6">
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-neutral-500">
                   &copy; {new Date().getFullYear()} SkyView Analytics Center. All rights reserved.
                 </p>
               </div>

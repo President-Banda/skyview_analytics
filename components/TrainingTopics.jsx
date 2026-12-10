@@ -46,8 +46,8 @@ export default function TrainingTopics() {
             <span className="mb-3 inline-flex size-10 items-center justify-center rounded-xl bg-blue-100 text-blue-800">
               <Icon aria-hidden="true" className="size-5" />
             </span>
-            <h5 className="text-lg font-extrabold leading-tight text-slate-900">{title}</h5>
-            <p className="mt-2 text-sm leading-relaxed text-slate-600">{description}</p>
+            <h5 className="text-lg font-bold leading-tight text-neutral-900">{title}</h5>
+            <p className="mt-2 text-sm leading-relaxed text-neutral-600">{description}</p>
           </li>
         ))}
       </ul>

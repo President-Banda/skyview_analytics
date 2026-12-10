@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { ArrowLeft, ArrowRight, Award, Boxes, Cloud } from 'lucide-react';
 import { AnimatePresence, motion, useIsPresent, useReducedMotion } from 'motion/react';
 
-const arrowClass = 'inline-grid size-11 shrink-0 place-items-center rounded-full border border-slate-300 bg-white text-slate-900 hover:border-blue-300 hover:text-blue-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 motion-safe:transition-colors';
+const arrowClass = 'inline-grid size-11 shrink-0 place-items-center rounded-full border border-slate-300 bg-white text-neutral-900 hover:border-blue-300 hover:text-blue-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 motion-safe:transition-colors';
 const dragLimits = { left: 0, right: 0 };
 const variants = {
   behind: { y: -8, scale: 0.96, opacity: 0, zIndex: 10 },
@@ -61,7 +61,7 @@ function CredentialCard({ credential, move, reduced }) {
       </div>
       <div className="mt-2">
         <p className="text-sm font-semibold leading-snug text-blue-100">{issuer}</p>
-        <h5 className="mt-1.5 text-pretty text-xl font-extrabold leading-tight tracking-tight sm:text-2xl">{name}</h5>
+        <h5 className="mt-1.5 text-pretty text-xl font-bold leading-tight tracking-tight sm:text-2xl">{name}</h5>
       </div>
     </motion.div>
   );
@@ -92,7 +92,7 @@ export default function CredentialStack({ credentials }) {
       onKeyDown={handleKeys}
       className="flex min-w-0 flex-col justify-center border-t border-slate-200 bg-blue-50/70 p-4 sm:col-span-2 sm:p-6 lg:col-span-1 lg:border-l lg:border-t-0 xl:p-7"
     >
-      <h4 id="founder-credentials-heading" className="text-xl font-extrabold leading-tight tracking-tight text-slate-900">Albert’s credentials</h4>
+      <h4 id="founder-credentials-heading" className="text-xl font-bold leading-tight tracking-tight text-neutral-900">Albert’s credentials</h4>
 
       <div className="relative isolate mt-6 h-[17rem] sm:h-72 xl:h-[18.5rem]">
         <div aria-hidden="true" className="absolute inset-x-8 inset-y-0 -top-4 rounded-2xl border border-blue-200 bg-blue-100" />
@@ -103,7 +103,7 @@ export default function CredentialStack({ credentials }) {
       </div>
 
       <div className="mt-4 flex items-center justify-between gap-2">
-        <p aria-live="polite" aria-atomic="true" className="text-sm font-bold tabular-nums text-slate-700">
+        <p aria-live="polite" aria-atomic="true" className="text-sm font-bold tabular-nums text-neutral-700">
           {selection.index + 1} of {credentials.length}
           <span className="sr-only"> · {credential.name}</span>
         </p>

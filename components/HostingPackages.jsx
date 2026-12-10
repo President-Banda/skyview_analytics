@@ -71,13 +71,13 @@ export default function HostingPackages() {
               <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-full border border-white/35 bg-slate-950/80 text-white">
                 <Icon className="size-5" strokeWidth={1.7} />
               </span>
-              {popular && <span className="rounded-full bg-blue-100 px-2.5 py-1 text-xs font-bold text-blue-950">Most Popular</span>}
+              {popular && <span className="rounded-full bg-blue-100 px-2.5 py-1 text-xs font-bold text-neutral-900">Most Popular</span>}
             </div>
-            <h4 className="relative text-balance text-2xl font-extrabold leading-tight tracking-tight text-white">{title}</h4>
+            <h4 className="relative text-balance text-2xl font-bold leading-tight tracking-tight text-white">{title}</h4>
           </div>
 
-          <p className="mx-4 border-b border-slate-200 py-4 text-sm leading-relaxed text-slate-600 sm:mx-5">{useCase}</p>
-          <ul className="space-y-2.5 p-4 text-sm leading-snug text-slate-700 sm:p-5">
+          <p className="mx-4 border-b border-slate-200 py-4 text-sm leading-relaxed text-neutral-600 sm:mx-5">{useCase}</p>
+          <ul className="space-y-2.5 p-4 text-sm leading-snug text-neutral-700 sm:p-5">
             {features.map((feature) => (
               <li key={feature} className="flex items-start gap-2.5">
                 <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-blue-700" strokeWidth={2.3} />

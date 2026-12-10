@@ -111,8 +111,8 @@ function ServiceList({ services, className = '' }) {
         <li key={title} className="flex items-start gap-3.5 border-t border-slate-200 py-4 sm:gap-4 sm:py-5">
           <span aria-hidden="true" className="mt-0.5 shrink-0">{icon}</span>
           <div>
-            <h4 className="text-base font-extrabold text-slate-900">{title}</h4>
-            <p className="mt-1 text-sm leading-relaxed text-slate-600">{description}</p>
+            <h4 className="text-base font-bold text-neutral-900">{title}</h4>
+            <p className="mt-1 text-sm leading-relaxed text-neutral-600">{description}</p>
           </div>
         </li>
       ))}
@@ -188,8 +188,8 @@ const Services = () => {
 
           <section id="aws-certification-packages" aria-labelledby="aws-packages-heading" className="overflow-hidden rounded-2xl border border-blue-200 bg-blue-50/50">
             <div data-reveal="" className="bg-slate-900 px-4 py-5 text-white sm:px-7 sm:py-7">
-              <h4 id="aws-packages-heading" className="text-balance text-2xl font-extrabold tracking-tight sm:text-3xl">AWS Certification Packages</h4>
-              <p className="mt-2 max-w-3xl text-pretty text-sm leading-relaxed text-slate-200 sm:text-base">
+              <h4 id="aws-packages-heading" className="text-balance text-2xl font-bold tracking-tight sm:text-3xl">AWS Certification Packages</h4>
+              <p className="mt-2 max-w-3xl text-pretty text-sm leading-relaxed text-neutral-200 sm:text-base">
                 Compare four levels of exam preparation, from practice questions to guided lessons, exam vouchers and hands-on labs.
                 SkyView founder Albert Banda has taught AWS learners in {trainingCountryCount}+ countries.
               </p>
@@ -206,7 +206,7 @@ const Services = () => {
         <section id="cybersecurity" aria-labelledby="cybersecurity-heading" className="subsection-divider">
           <div data-reveal="" className="mb-6 max-w-2xl sm:mb-8">
             <h3 id="cybersecurity-heading" className="subsection-heading">Cybersecurity Services</h3>
-            <p className="mt-2 text-lg font-semibold text-blue-800">How secure is your system?</p>
+            <p className="mt-2 text-lg font-semibold text-neutral-800">How secure is your system?</p>
             <p className="section-intro">
               Find where your applications and infrastructure are exposed, understand the business impact, and know which risks to address first.
             </p>
@@ -216,12 +216,12 @@ const Services = () => {
             <ServiceList services={securityServices} className="sm:grid-cols-2 sm:gap-x-6" />
 
             <div className="rounded-2xl bg-slate-900 p-5 text-white sm:p-6">
-              <h4 className="text-lg font-extrabold tracking-tight">Security engineering expertise</h4>
+              <h4 className="text-lg font-bold tracking-tight">Security engineering expertise</h4>
               <dl className="mt-4 divide-y divide-slate-700">
                 {securityExpertise.map(({ title, description }) => (
                   <div key={title} className="py-3 first:pt-0 last:pb-0">
                     <dt className="text-sm font-bold text-blue-200">{title}</dt>
-                    <dd className="mt-1 text-sm leading-relaxed text-slate-200">{description}</dd>
+                    <dd className="mt-1 text-sm leading-relaxed text-neutral-200">{description}</dd>
                   </div>
                 ))}
               </dl>

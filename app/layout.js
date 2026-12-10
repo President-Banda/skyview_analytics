@@ -2,10 +2,10 @@ import "./globals.css";
 import localFont from "next/font/local";
 import SiteMotion from "@/components/SiteMotion";
 
-const inter = localFont({
-  src: "./fonts/inter-latin.woff2",
-  variable: "--font-inter",
-  weight: "400 800",
+const instrumentSans = localFont({
+  src: "./fonts/instrument-sans-latin.woff2",
+  variable: "--font-instrument-sans",
+  weight: "400 700",
   display: "swap",
 });
 
@@ -17,7 +17,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en" className={instrumentSans.variable}>
       <body><SiteMotion>{children}</SiteMotion></body>
     </html>
   );
