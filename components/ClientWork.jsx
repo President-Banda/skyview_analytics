@@ -48,7 +48,7 @@ export default function ClientWork() {
               <div className="flex items-center justify-between gap-3">
                 <Logo />
                 <p className="inline-flex shrink-0 items-center gap-1.5 text-sm font-bold tabular-nums text-slate-800">
-                  <Star aria-hidden="true" className="size-4 fill-amber-400 text-amber-700" />
+                  <Star aria-hidden="true" className="size-4 fill-blue-400 text-blue-700" />
                   {rating} <span className="font-normal text-slate-500">out of 5</span>
                 </p>
               </div>

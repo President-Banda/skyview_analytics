@@ -20,7 +20,6 @@ function CredentialCard({ credential, move, reduced }) {
   const isLinux = issuer === 'The Linux Foundation';
   const isAws = issuer.startsWith('Amazon Web Services') || issuer.startsWith('AWS ');
   const Icon = isLinux ? Boxes : isAws ? Cloud : Award;
-  const gradient = isLinux ? 'from-teal-950 to-slate-900' : 'from-slate-950 to-blue-950';
 
   function handleDragEnd(_, { offset, velocity }) {
     const distance = Math.abs(offset.x);
@@ -42,10 +41,10 @@ function CredentialCard({ credential, move, reduced }) {
       dragElastic={0.55}
       dragMomentum={false}
       onDragEnd={handleDragEnd}
-      className={`absolute inset-0 flex touch-pan-y select-none flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br p-4 text-white shadow-lg shadow-blue-950/15 min-[380px]:p-5 ${gradient} ${isPresent ? 'motion-safe:cursor-grab motion-safe:active:cursor-grabbing' : 'pointer-events-none'}`}
+      className={`absolute inset-0 flex touch-pan-y select-none flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-slate-900 to-slate-950 p-4 text-white shadow-lg shadow-blue-950/15 min-[380px]:p-5 ${isPresent ? 'motion-safe:cursor-grab motion-safe:active:cursor-grabbing' : 'pointer-events-none'}`}
     >
       <div className="flex items-start justify-between gap-2">
-        <span className="rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-xs font-bold text-sky-100">{type}</span>
+        <span className="rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-xs font-bold text-blue-100">{type}</span>
         {badge ? (
           <Image
             src={badge.image}
@@ -57,11 +56,11 @@ function CredentialCard({ credential, move, reduced }) {
             className="pointer-events-none size-[6.5rem] shrink-0 rounded-2xl bg-white p-1 object-contain min-[380px]:size-28 xl:size-32"
           />
         ) : (
-          <Icon aria-hidden="true" strokeWidth={1.15} className="size-9 shrink-0 text-sky-300 sm:size-11" />
+          <Icon aria-hidden="true" strokeWidth={1.15} className="size-9 shrink-0 text-blue-300 sm:size-11" />
         )}
       </div>
       <div className="mt-2">
-        <p className="text-sm font-semibold leading-snug text-sky-100">{issuer}</p>
+        <p className="text-sm font-semibold leading-snug text-blue-100">{issuer}</p>
         <h5 className="mt-1.5 text-pretty text-xl font-extrabold leading-tight tracking-tight sm:text-2xl">{name}</h5>
       </div>
     </motion.div>

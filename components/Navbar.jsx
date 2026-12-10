@@ -26,7 +26,7 @@ export default function Navbar() {
   }, []);
 
   return (
-    <header className={`sticky top-0 z-50 border-b ${scrolled ? 'border-gray-100 bg-white/90 shadow-sm backdrop-blur-lg' : 'border-transparent bg-white'}`}>
+    <header className={`sticky top-0 z-50 border-b ${scrolled ? 'border-slate-100 bg-white/90 shadow-sm backdrop-blur-lg' : 'border-transparent bg-white'}`}>
       <nav className="site-container flex h-20 items-center justify-between">
         <a href="#hero" aria-label="SkyView Analytics Center home" className="relative h-16 w-36 shrink-0">
           <Logo className="h-full w-full" />
@@ -47,7 +47,7 @@ export default function Navbar() {
         <button
           type="button"
           onClick={() => setIsOpen((open) => !open)}
-          className="rounded-lg p-2 text-slate-600 transition-colors hover:bg-gray-100 md:hidden"
+          className="rounded-lg p-2 text-slate-600 transition-colors hover:bg-slate-100 md:hidden"
           aria-label="Toggle navigation"
           aria-expanded={isOpen}
           aria-controls="mobile-navigation"
@@ -56,7 +56,7 @@ export default function Navbar() {
         </button>
       </nav>
 
-      <nav id="mobile-navigation" aria-label="Mobile navigation" hidden={!isOpen} className="absolute inset-x-0 top-full border-t border-gray-100 bg-white px-4 py-4 shadow-lg md:hidden">
+      <nav id="mobile-navigation" aria-label="Mobile navigation" hidden={!isOpen} className="absolute inset-x-0 top-full border-t border-slate-100 bg-white px-4 py-4 shadow-lg md:hidden">
         <div className="space-y-1">
           {links.map(({ href, label }) => (
             <a key={href} href={href} onClick={() => setIsOpen(false)} className="block rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:bg-blue-50 hover:text-blue-600">
@@ -64,7 +64,7 @@ export default function Navbar() {
             </a>
           ))}
         </div>
-        <div className="mt-2 border-t border-gray-100 pt-2">
+        <div className="mt-2 border-t border-slate-100 pt-2">
           <a href="#quote" onClick={() => setIsOpen(false)} className="block rounded-lg bg-blue-600 px-4 py-2.5 text-center text-sm font-semibold text-white transition-colors hover:bg-blue-700">
             Get Quote
           </a>

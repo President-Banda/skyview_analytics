@@ -1,7 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import { certifications, trainingCountryCount } from '@/lib/credentials';
 import HeroHeading from './HeroHeading';
-import HomeImage from './Images/HomeImage';
+import HeroLaptop from './HeroLaptop';
 
 const stats = [
   { value: certifications.length, label: 'AWS & Linux Foundation Certifications' },
@@ -13,43 +13,36 @@ const stats = [
 
 export default function Header() {
   return (
-    <section id="hero" className="relative isolate overflow-hidden bg-white">
+    <section id="hero" className="relative isolate overflow-clip bg-white">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
         <div className="absolute -right-32 -top-40 size-[600px] rounded-full bg-blue-100 opacity-60 blur-3xl" />
-        <div className="absolute -left-24 bottom-0 size-[400px] rounded-full bg-indigo-100 opacity-40 blur-3xl" />
+        <div className="absolute -left-24 bottom-0 size-[400px] rounded-full bg-blue-50 opacity-60 blur-3xl" />
       </div>
 
-      <div className="site-container py-10 sm:py-12 lg:py-14">
-        <div className="grid items-center gap-8 md:grid-cols-2 lg:gap-12">
-          <div>
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3 py-1.5">
-              <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-blue-500" />
-              <span className="text-xs font-bold uppercase tracking-wide text-blue-700">Based in Lilongwe, Malawi</span>
-            </div>
-
-            <HeroHeading />
-
-            <p className="mt-5 max-w-prose text-pretty text-base leading-relaxed text-slate-600 sm:text-lg">
-              SkyView Analytics Center provides cloud infrastructure, software development,
-              technical training, and cybersecurity services for organisations in Malawi and internationally.
-            </p>
-
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a href="#service-paths" className="motion-link inline-flex items-center gap-2 rounded-lg bg-blue-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600">
-                Explore Services <ArrowRight aria-hidden="true" className="motion-link-arrow size-4 shrink-0" />
-              </a>
-              <a href="#credentials" className="inline-flex items-center rounded-lg border border-slate-200 bg-white px-6 py-3 text-sm font-semibold text-slate-700 transition-colors hover:border-blue-300 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600">
-                View Our Expertise
-              </a>
-            </div>
+      <HeroLaptop>
+        <div>
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3 py-1.5">
+            <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-blue-500" />
+            <span className="text-xs font-bold uppercase tracking-wide text-blue-700">Based in Lilongwe, Malawi</span>
           </div>
 
-          <div className="relative hidden w-full max-w-[29rem] justify-self-end md:block">
-            <div aria-hidden="true" className="absolute inset-0 -z-[1] -mb-4 -ms-4 me-4 mt-4 rounded-2xl bg-gradient-to-tr from-blue-100 via-white/0 to-indigo-50 lg:-mb-6 lg:-ms-6 lg:me-6 lg:mt-6" />
-            <HomeImage />
+          <HeroHeading />
+
+          <p className="mt-5 max-w-prose text-pretty text-base leading-relaxed text-slate-600 sm:text-lg">
+            SkyView Analytics Center provides cloud infrastructure, software development,
+            technical training, and cybersecurity services for organisations in Malawi and internationally.
+          </p>
+
+          <div className="mt-8 flex flex-wrap gap-2 sm:gap-3">
+            <a href="#service-paths" className="motion-link inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 sm:px-6">
+              Explore Services <ArrowRight aria-hidden="true" className="motion-link-arrow size-4 shrink-0" />
+            </a>
+            <a href="#credentials" className="inline-flex items-center rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 transition-colors hover:border-blue-300 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 sm:px-6">
+              View Our Expertise
+            </a>
           </div>
         </div>
-      </div>
+      </HeroLaptop>
     </section>
   );
 }

@@ -17,16 +17,16 @@ function TikTokIcon(props) {
 }
 
 const platforms = {
-  linkedin: { Icon: LinkedInIcon, name: 'LinkedIn', colour: 'text-blue-700 hover:bg-blue-100' },
-  twitter: { Icon: Twitter, name: 'Twitter', colour: 'text-sky-700 hover:bg-sky-100' },
-  credly: { name: 'Credly', colour: 'text-orange-700 hover:bg-orange-100' },
-  instagram: { Icon: Instagram, name: 'Instagram', colour: 'text-pink-700 hover:bg-pink-100' },
-  tiktok: { Icon: TikTokIcon, name: 'TikTok', colour: 'text-slate-900 hover:bg-slate-200' },
-  facebook: { Icon: Facebook, name: 'Facebook', colour: 'text-blue-700 hover:bg-blue-100' },
+  linkedin: { Icon: LinkedInIcon, name: 'LinkedIn' },
+  twitter: { Icon: Twitter, name: 'Twitter' },
+  credly: { name: 'Credly' },
+  instagram: { Icon: Instagram, name: 'Instagram' },
+  tiktok: { Icon: TikTokIcon, name: 'TikTok' },
+  facebook: { Icon: Facebook, name: 'Facebook' },
 };
 
 export default function SocialLink({ platform, owner, href, newTab }) {
-  const { Icon, name, colour } = platforms[platform];
+  const { Icon, name } = platforms[platform];
   const label = `${owner} on ${name}`;
   const buttonClass = `inline-flex h-11 shrink-0 items-center justify-center rounded-lg bg-slate-100 ${Icon ? 'w-11' : 'px-3'}`;
   const mark = Icon
@@ -49,7 +49,7 @@ export default function SocialLink({ platform, owner, href, newTab }) {
       title={label}
       target={newTab ? '_blank' : undefined}
       rel={newTab ? 'noopener noreferrer' : undefined}
-      className={`${buttonClass} ${colour} transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600`}
+      className={`${buttonClass} text-blue-700 hover:bg-blue-100 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600`}
     >
       {mark}
     </a>

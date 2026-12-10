@@ -4,7 +4,7 @@ import {
 } from 'lucide-react';
 import styles from './CoreValues.module.css';
 
-const tile = 'grid shrink-0 place-items-center rounded-xl border border-white/90 bg-white text-blue-700 shadow-[0_5px_14px_rgba(30,64,175,0.10)]';
+const tile = 'grid shrink-0 place-items-center rounded-xl border border-white/90 bg-white text-blue-700 shadow-[0_5px_14px_rgb(var(--brand-ink)/0.10)]';
 const motion = styles.detail;
 
 function ExpertiseScene() {
@@ -16,7 +16,7 @@ function ExpertiseScene() {
         <div className={`${tile} ${motion} size-12`}><CodeXml size={21} strokeWidth={1.7} /></div>
       </div>
       <div className="absolute inset-x-0 top-0 flex justify-center">
-        <div className={`${motion} grid size-[4.25rem] place-items-center rounded-[1.25rem] border border-blue-400 bg-blue-600 text-white shadow-[0_10px_24px_rgba(37,99,235,0.28)]`}>
+        <div className={`${motion} grid size-[4.25rem] place-items-center rounded-[1.25rem] border border-blue-400 bg-blue-600 text-white shadow-[0_10px_24px_rgb(var(--brand-ink)/0.28)]`}>
           <Cloud size={33} strokeWidth={1.55} />
         </div>
       </div>
@@ -28,11 +28,11 @@ const signal = [28, 44, 38, 58, 68, 53, 77, 69, 84, 76, 94, 86];
 
 function ReliabilityScene() {
   return (
-    <div className="relative flex h-[6.5rem] w-60 max-w-full items-end gap-1.5 rounded-2xl border border-white bg-white/80 px-4 pb-3 pt-5 shadow-[0_8px_20px_rgba(6,95,70,0.09)]">
+    <div className="relative flex h-[6.5rem] w-60 max-w-full items-end gap-1.5 rounded-2xl border border-white bg-white/80 px-4 pb-3 pt-5 shadow-[0_8px_20px_rgb(var(--brand-ink)/0.09)]">
       {signal.map((height, index) => (
-        <span key={height} className={`${styles.bar} min-w-0 flex-1 rounded-t-sm bg-gradient-to-t from-emerald-500 to-emerald-300`} style={{ height: `${height}%`, animationDelay: `${index * 24}ms` }} />
+        <span key={height} className={`${styles.bar} min-w-0 flex-1 rounded-t-sm bg-gradient-to-t from-blue-500 to-blue-300`} style={{ height: `${height}%`, animationDelay: `${index * 24}ms` }} />
       ))}
-      <span className={`${motion} absolute -right-2 -top-3 grid size-11 place-items-center rounded-xl border border-emerald-100 bg-white text-emerald-700 shadow-sm`}>
+      <span className={`${motion} absolute -right-2 -top-3 grid size-11 place-items-center rounded-xl border border-blue-100 bg-white text-blue-700 shadow-sm`}>
         <ShieldCheck size={23} strokeWidth={1.7} />
       </span>
     </div>
@@ -42,13 +42,13 @@ function ReliabilityScene() {
 function SupportScene() {
   return (
     <div className="relative h-28 w-[12.5rem] max-w-full">
-      <div className={`${motion} absolute left-1 top-1 flex h-12 w-32 items-center gap-2.5 rounded-2xl rounded-bl-sm border border-white bg-white px-3 text-indigo-600 shadow-sm`}>
+      <div className={`${motion} absolute left-1 top-1 flex h-12 w-32 items-center gap-2.5 rounded-2xl rounded-bl-sm border border-white bg-white px-3 text-blue-600 shadow-sm`}>
         <Headphones size={22} strokeWidth={1.75} />
-        <span className="h-1.5 flex-1 rounded-full bg-indigo-200" />
+        <span className="h-1.5 flex-1 rounded-full bg-blue-200" />
       </div>
-      <div className={`${motion} absolute bottom-2 right-1 flex h-12 w-32 items-center gap-2.5 rounded-2xl rounded-br-sm border border-indigo-200 bg-indigo-100 px-3 text-indigo-700 shadow-sm [animation-delay:120ms]`}>
+      <div className={`${motion} absolute bottom-2 right-1 flex h-12 w-32 items-center gap-2.5 rounded-2xl rounded-br-sm border border-blue-200 bg-blue-100 px-3 text-blue-700 shadow-sm [animation-delay:120ms]`}>
         <MessageCircle size={21} strokeWidth={1.75} />
-        <span className="h-1.5 flex-1 rounded-full bg-indigo-300" />
+        <span className="h-1.5 flex-1 rounded-full bg-blue-300" />
       </div>
     </div>
   );
@@ -57,11 +57,11 @@ function SupportScene() {
 function InnovationScene() {
   return (
     <div className="flex w-56 max-w-full items-center justify-center">
-      <span className={`${tile} ${motion} size-12 text-violet-700`}><Cpu size={22} strokeWidth={1.75} /></span>
-      <span className="h-px flex-1 bg-violet-400" />
-      <span className={`${tile} ${motion} size-12 text-violet-700 [animation-delay:100ms]`}><GitBranch size={22} strokeWidth={1.75} /></span>
-      <span className="h-px flex-1 bg-violet-400" />
-      <span className={`${motion} grid size-12 shrink-0 place-items-center rounded-xl bg-violet-600 text-white shadow-[0_7px_16px_rgba(109,40,217,0.23)] [animation-delay:200ms]`}>
+      <span className={`${tile} ${motion} size-12`}><Cpu size={22} strokeWidth={1.75} /></span>
+      <span className="h-px flex-1 bg-blue-400" />
+      <span className={`${tile} ${motion} size-12 [animation-delay:100ms]`}><GitBranch size={22} strokeWidth={1.75} /></span>
+      <span className="h-px flex-1 bg-blue-400" />
+      <span className={`${motion} grid size-12 shrink-0 place-items-center rounded-xl bg-blue-600 text-white shadow-[0_7px_16px_rgb(var(--brand-ink)/0.23)] [animation-delay:200ms]`}>
         <Zap size={22} strokeWidth={1.75} />
       </span>
     </div>
@@ -70,16 +70,16 @@ function InnovationScene() {
 
 function ClientScene() {
   return (
-    <div className="relative w-[12rem] max-w-full space-y-2 rounded-2xl border border-white bg-white/90 p-3 shadow-[0_8px_20px_rgba(14,116,144,0.10)]">
+    <div className="relative w-[12rem] max-w-full space-y-2 rounded-2xl border border-white bg-white/90 p-3 shadow-[0_8px_20px_rgb(var(--brand-ink)/0.10)]">
       {[82, 64, 73].map((width, index) => (
         <div key={width} className={`${motion} flex h-6 items-center gap-2`} style={{ animationDelay: `${index * 85}ms` }}>
-          <span className="grid size-5 shrink-0 place-items-center rounded-md bg-sky-100 text-sky-800">
+          <span className="grid size-5 shrink-0 place-items-center rounded-md bg-blue-100 text-blue-800">
             <Check size={13} strokeWidth={2.5} />
           </span>
-          <span className="h-1.5 rounded-full bg-sky-200" style={{ width: `${width}%` }} />
+          <span className="h-1.5 rounded-full bg-blue-200" style={{ width: `${width}%` }} />
         </div>
       ))}
-      <span className={`${motion} absolute -bottom-2 -right-4 grid size-12 place-items-center rounded-xl border border-white bg-sky-700 text-white shadow-md [animation-delay:240ms]`}>
+      <span className={`${motion} absolute -bottom-2 -right-4 grid size-12 place-items-center rounded-xl border border-white bg-blue-700 text-white shadow-md [animation-delay:240ms]`}>
         <Handshake size={25} strokeWidth={1.65} />
       </span>
     </div>
@@ -89,13 +89,13 @@ function ClientScene() {
 function GlobalScene() {
   return (
     <div className="relative grid h-32 w-72 max-w-full place-items-center text-blue-200">
-      <span className="absolute h-[3.15rem] w-[72%] -rotate-[15deg] rounded-[50%] border border-sky-300/50" />
-      <span className="absolute h-[4.7rem] w-[85%] -rotate-[15deg] rounded-[50%] border border-dashed border-sky-300/30" />
+      <span className="absolute h-[3.15rem] w-[72%] -rotate-[15deg] rounded-[50%] border border-blue-300/50" />
+      <span className="absolute h-[4.7rem] w-[85%] -rotate-[15deg] rounded-[50%] border border-dashed border-blue-300/30" />
       <Globe2 size={90} strokeWidth={0.9} className={motion} />
-      <span className={`${motion} absolute left-[30%] top-[28%] grid size-7 place-items-center rounded-full bg-sky-300 text-slate-950 shadow-[0_0_15px_rgba(125,211,252,0.62)] [animation-delay:120ms]`}>
+      <span className={`${motion} absolute left-[30%] top-[28%] grid size-7 place-items-center rounded-full bg-blue-300 text-slate-950 shadow-[0_0_15px_rgb(var(--brand-blue)/0.42)] [animation-delay:120ms]`}>
         <MapPin size={16} strokeWidth={2.2} />
       </span>
-      <span className={`${motion} absolute right-[17%] top-[20%] rounded-full bg-blue-100/15 p-1.5 text-sky-200 [animation-delay:210ms]`}>
+      <span className={`${motion} absolute right-[17%] top-[20%] rounded-full bg-blue-100/15 p-1.5 text-blue-200 [animation-delay:210ms]`}>
         <ArrowUpRight size={15} strokeWidth={2.2} />
       </span>
     </div>
@@ -108,42 +108,36 @@ const values = [
     description: 'We design cloud and machine learning infrastructure around your workloads, budget, and operating needs.',
     Scene: ExpertiseScene,
     span: 'lg:col-span-5',
-    wash: 'from-blue-50 to-blue-100/80',
   },
   {
     title: 'Always Reliable',
     description: 'We plan for uptime, redundancy, security, and recovery so you can keep critical services running.',
     Scene: ReliabilityScene,
     span: 'lg:col-span-4',
-    wash: 'from-teal-50 to-emerald-100/70',
   },
   {
     title: 'Extended Support',
     description: 'Our commitment extends far beyond the sale. We offer ongoing guided support, proactive monitoring, and hands-on assistance to ensure you achieve your goals.',
     Scene: SupportScene,
     span: 'lg:col-span-3',
-    wash: 'from-indigo-50 to-indigo-100/70',
   },
   {
     title: 'Innovation-Driven',
     description: 'We keep our cloud, AI, and DevOps skills current and choose tools that fit the work.',
     Scene: InnovationScene,
     span: 'lg:col-span-3',
-    wash: 'from-violet-50 to-violet-100/70',
   },
   {
     title: 'Client-First Mindset',
     description: 'Every decision starts with your success. We listen deeply, propose honestly, and build solutions that fit your budget, timeline, and long-term vision.',
     Scene: ClientScene,
     span: 'lg:col-span-4',
-    wash: 'from-cyan-50 to-sky-100/85',
   },
   {
     title: 'Locally Rooted, Globally Skilled',
     description: 'From Lilongwe, we bring cloud and AI expertise to organisations in Malawi and internationally.',
     Scene: GlobalScene,
     span: 'lg:col-span-5',
-    wash: 'from-slate-900 to-blue-950',
     dark: true,
   },
 ];
@@ -160,7 +154,7 @@ export default function CoreValues() {
         </div>
 
         <ul data-reveal-group="" className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-12">
-          {values.map(({ title, description, Scene, span, wash, dark }) => (
+          {values.map(({ title, description, Scene, span, dark }) => (
             <li
               key={title}
               data-reveal=""
@@ -169,7 +163,7 @@ export default function CoreValues() {
             >
               <div
                 aria-hidden="true"
-                className={`grid h-32 place-items-center overflow-hidden bg-gradient-to-br px-5 sm:h-36 lg:h-40 ${wash} ${dark ? styles.darkPanel : styles.lightPanel}`}
+                className={`grid h-32 place-items-center overflow-hidden bg-gradient-to-br px-5 sm:h-36 lg:h-40 ${dark ? 'from-slate-900 to-slate-950 ' + styles.darkPanel : 'from-blue-50 to-blue-100/80 ' + styles.lightPanel}`}
               >
                 <Scene />
               </div>

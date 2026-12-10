@@ -22,8 +22,8 @@ export default function CultureTrace({ children }) {
       >
         <defs>
           <linearGradient id="culture-trace-gradient" x1="0" x2="0" y1="0" y2="1">
-            <stop stopColor="#2563eb" />
-            <stop offset="100%" stopColor="#0ea5e9" />
+            <stop stopColor="rgb(var(--brand-ink))" />
+            <stop offset="100%" stopColor="rgb(var(--brand-blue))" />
           </linearGradient>
         </defs>
         <path d={path} fill="none" stroke="currentColor" strokeWidth="1" vectorEffect="non-scaling-stroke" className="text-blue-200 motion-reduce:text-blue-400" />

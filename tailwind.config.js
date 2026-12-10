@@ -17,6 +17,37 @@ module.exports = {
       },
     },
     extend: {
+      fontFamily: {
+        sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
+      },
+      colors: {
+        blue: {
+          50: '#f6fafe',
+          100: '#edf4fc',
+          200: '#d9e8f9',
+          300: '#b1cff3',
+          400: '#75aae9',
+          500: 'rgb(var(--brand-blue) / <alpha-value>)',
+          600: '#1b65bd',
+          700: '#15549d',
+          800: '#0f427b',
+          900: '#0a325e',
+          950: 'rgb(var(--brand-ink) / <alpha-value>)',
+        },
+        slate: {
+          50: '#f9fafb',
+          100: '#f3f4f6',
+          200: '#e4e7eb',
+          300: '#c3ccd4',
+          400: '#a1aebb',
+          500: '#5b728a',
+          600: '#405a76',
+          700: '#274564',
+          800: '#163658',
+          900: 'rgb(var(--brand-ink) / <alpha-value>)',
+          950: '#06203d',
+        },
+      },
       keyframes: {
         "accordion-down": {
           from: { height: "0" },

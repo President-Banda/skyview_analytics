@@ -10,10 +10,10 @@ const serviceIcons = {
 
 export default function ServicePaths() {
   return (
-    <section id="service-paths" aria-labelledby="service-paths-heading" className="border-y border-blue-100 bg-slate-50 py-9 sm:py-12">
+    <section id="service-paths" aria-labelledby="service-paths-heading" className="border-y border-blue-200 bg-blue-100 py-9 sm:py-12">
       <div className="site-container grid items-start gap-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,2fr)] lg:gap-12">
         <h2 id="service-paths-heading" data-reveal="" className="section-heading max-w-sm">What can we help you do?</h2>
-        <ul data-reveal-group="" className="divide-y divide-slate-200 border-y border-slate-200">
+        <ul data-reveal-group="" className="divide-y divide-blue-200 border-y border-blue-200">
           {servicePaths.map(({ id, label, title, description }) => {
             const Icon = serviceIcons[id];
 

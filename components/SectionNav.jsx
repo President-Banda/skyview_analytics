@@ -41,7 +41,7 @@ export default function SectionNav() {
   if (!visible) return null;
 
   const onDark = active === 'media-gallery';
-  const activeLabel = onDark ? 'text-sky-300' : 'text-blue-600';
+  const activeLabel = onDark ? 'text-blue-300' : 'text-blue-600';
   const idleLabel = onDark ? 'text-slate-300' : 'text-slate-500';
 
   return (
@@ -65,7 +65,7 @@ export default function SectionNav() {
                 <motion.span
                   layoutId="active-section-waypoint"
                   transition={waypointTransition}
-                  className={`absolute inset-0 rounded-full ring-2 ${onDark ? 'bg-sky-300 ring-sky-300/40' : 'bg-blue-600 ring-blue-400/40'}`}
+                  className={`absolute inset-0 rounded-full ring-2 ${onDark ? 'bg-blue-300 ring-blue-300/40' : 'bg-blue-600 ring-blue-400/40'}`}
                 />
               )}
             </span>

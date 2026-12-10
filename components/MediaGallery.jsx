@@ -94,7 +94,7 @@ export default function MediaGallery() {
     <section id="media-gallery" aria-labelledby="gallery-heading" className="site-section overflow-hidden bg-slate-950 text-white">
       <div className="site-container">
         <div data-reveal="" className="section-header">
-          <h2 id="gallery-heading" className="section-heading !text-white before:!bg-sky-400">Media Gallery</h2>
+          <h2 id="gallery-heading" className="section-heading !text-white before:!bg-blue-400">Media Gallery</h2>
           <p className="section-intro !text-slate-300">Live demos, training sessions, and the people who joined us.</p>
         </div>
 
@@ -105,7 +105,7 @@ export default function MediaGallery() {
         </div>
 
         <details className="group mt-6 sm:mt-8">
-          <summary className="flex w-fit cursor-pointer list-none items-center gap-2 rounded-full border border-slate-500 px-4 py-2.5 text-sm font-bold text-white hover:border-sky-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-300 [&::-webkit-details-marker]:hidden">
+          <summary className="flex w-fit cursor-pointer list-none items-center gap-2 rounded-full border border-slate-500 px-4 py-2.5 text-sm font-bold text-white hover:border-blue-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-300 [&::-webkit-details-marker]:hidden">
             <span className="group-open:hidden">Browse all {photos.length} photos</span>
             <span className="hidden group-open:inline">Show featured photos</span>
             <ChevronDown aria-hidden="true" className="size-4 motion-safe:transition-transform group-open:rotate-180" />

@@ -50,7 +50,7 @@ function InclusionMark({ included, showLabel = false }) {
 
   return (
     <span className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold text-slate-700">
-      <span className={`inline-flex size-6 items-center justify-center rounded-full ${included ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-600'}`}>
+      <span className={`inline-flex size-6 items-center justify-center rounded-full ${included ? 'bg-blue-100 text-blue-800' : 'bg-slate-200 text-slate-600'}`}>
         <Icon aria-hidden="true" className="size-3.5" strokeWidth={2.5} />
       </span>
       <span className={showLabel ? '' : 'sr-only'}>{included ? 'Included' : 'Not included'}</span>
@@ -65,7 +65,7 @@ function PackageDetails({ items, duration, previous }) {
       <ul className="space-y-2 text-sm leading-snug text-slate-700">
         {items.map((item) => (
           <li key={item} className="flex items-start gap-2">
-            <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-emerald-700" />
+            <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-blue-700" />
             {item}
           </li>
         ))}

@@ -5,12 +5,12 @@ export default function AuxanoSpotlight() {
   return (
     <article id="auxano-farm" aria-labelledby="auxano-farm-heading" data-reveal="" className="project-spotlight grid items-center gap-6 overflow-hidden rounded-2xl bg-slate-900 p-5 text-white sm:p-8 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-10 lg:p-10">
       <div>
-        <p className="text-xs font-bold uppercase tracking-wider text-emerald-200">Project spotlight</p>
+        <p className="text-xs font-bold uppercase tracking-wider text-blue-200">Project spotlight</p>
         <h3 id="auxano-farm-heading" className="mt-2 text-2xl font-extrabold tracking-tight md:text-3xl">Auxano Farm</h3>
         <p className="mt-3 max-w-md text-pretty text-base leading-relaxed text-slate-200">
           SkyView built an online storefront where Auxano Farm customers can browse fresh produce and poultry and place orders.
         </p>
-        <a href="https://auxanofarm.online/" className="motion-link mt-4 inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-semibold text-emerald-200 underline decoration-emerald-200/60 underline-offset-4 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-200">
+        <a href="https://auxanofarm.online/" className="motion-link mt-4 inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-semibold text-blue-200 underline decoration-blue-200/60 underline-offset-4 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-200">
           Visit Auxano Farm <ArrowUpRight aria-hidden="true" className="motion-link-arrow size-4 shrink-0" />
         </a>
       </div>
