@@ -1,3 +1,4 @@
+import { ClipboardCheck, Radar, ScanSearch, ShieldCheck } from 'lucide-react';
 import Shared_Hosting_Image from './Images/Shared'
 import Vps_Hosting_Image from './Images/Vps'
 import Ml_Hosting_Image from './Images/Ml'
@@ -102,16 +103,6 @@ const additionalServices = [
     description: "Internal portals, workflow tools, and systems that connect your teams, data, and existing software.",
   },
   {
-    path: 'cybersecurity',
-    icon: (
-      <svg className="size-6 text-red-600" fill="none" viewBox="0 0 24 24" strokeWidth={1.8} stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z" />
-      </svg>
-    ),
-    title: "Security Assessments & Penetration Testing",
-    description: "Authorised assessments for applications and infrastructure, with a report that explains the findings, business impact, and recommended fixes.",
-  },
-  {
     icon: (
       <svg className="size-6 text-amber-600" fill="none" viewBox="0 0 24 24" strokeWidth={1.8} stroke="currentColor">
         <path strokeLinecap="round" strokeLinejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 0 1-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 0 1 4.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0 1 12 15a9.065 9.065 0 0 0-6.23-.693L5 14.5m14.8.8 1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0 1 12 21a48.25 48.25 0 0 1-8.135-.687c-1.718-.293-2.3-2.379-1.067-3.61L5 14.5" />
@@ -158,6 +149,35 @@ const additionalServices = [
     title: "Automation",
     description: "Reduce manual work with automated deployment pipelines, infrastructure as code, and scheduled jobs.",
   },
+];
+
+const securityServices = [
+  {
+    icon: <ScanSearch className="size-6 text-blue-700" />,
+    title: 'Penetration Testing',
+    description: 'Authorised testing of web applications, APIs, and network infrastructure. Receive verified findings, their business impact, and recommended fixes.',
+  },
+  {
+    icon: <ClipboardCheck className="size-6 text-blue-700" />,
+    title: 'Security Assessments',
+    description: 'Review cloud and system configurations, access controls, and vulnerability exposure. Get a prioritised list of gaps and practical improvements.',
+  },
+  {
+    icon: <Radar className="size-6 text-blue-700" />,
+    title: 'Threat Analysis & Modelling',
+    description: 'Identify critical assets, map data flows and trust boundaries, and prioritise the risks that could have the biggest impact on your organisation.',
+  },
+  {
+    icon: <ShieldCheck className="size-6 text-blue-700" />,
+    title: 'Hardening & Remediation',
+    description: 'Turn findings into fixes with support for configuration hardening, patching, and stronger monitoring. Follow-up checks help validate the fixes.',
+  },
+];
+
+const securityExpertise = [
+  { title: 'AWS & network security', description: 'Identity and access management, private networks, firewall rules, and VPNs.' },
+  { title: 'Application & data protection', description: 'API access controls, container isolation, TLS, and encryption at rest.' },
+  { title: 'Monitoring & recovery', description: 'Security logging and alerts, patch management, backups, and disaster recovery.' },
 ];
 
 function ServiceCards({ services, className }) {
@@ -312,14 +332,31 @@ const Services = () => {
           </div>
         </div>
 
-        <div id="cybersecurity" data-reveal="" className="mx-auto mt-12 max-w-2xl lg:mt-16">
-          <h3 className="subsection-heading">How secure is your system?</h3>
-          <p className="section-intro mb-8 text-center">
-            Get a clearer view of where your organisation is exposed and which improvements to make first.
-          </p>
-          <ServiceCards services={additionalServices.filter(({ path }) => path === 'cybersecurity')} />
-          <QuoteAction service="cybersecurity">Request a security assessment quote</QuoteAction>
-        </div>
+        <section id="cybersecurity" aria-labelledby="cybersecurity-heading" className="mt-12 rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:p-8 lg:mt-16 lg:p-10">
+          <div data-reveal="" className="mb-6 max-w-2xl sm:mb-8">
+            <p className="mb-2 text-xs font-bold uppercase tracking-wider text-blue-700">Cybersecurity services</p>
+            <h3 id="cybersecurity-heading" className="text-balance text-2xl font-extrabold leading-tight tracking-tight text-slate-900 md:text-3xl">How secure is your system?</h3>
+            <p className="section-intro">
+              Find where your applications and infrastructure are exposed, understand the business impact, and know which risks to address first.
+            </p>
+          </div>
+
+          <ServiceCards services={securityServices} className="sm:grid-cols-2 xl:grid-cols-4" />
+
+          <div className="mt-6 rounded-xl bg-slate-900 p-5 text-white sm:p-6">
+            <h4 className="text-lg font-extrabold tracking-tight">Security engineering expertise</h4>
+            <dl className="mt-4 grid gap-4 sm:grid-cols-3 sm:gap-6">
+              {securityExpertise.map(({ title, description }) => (
+                <div key={title}>
+                  <dt className="text-sm font-bold text-blue-200">{title}</dt>
+                  <dd className="mt-1 text-sm leading-relaxed text-slate-200">{description}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <QuoteAction service="cybersecurity">Request a cybersecurity quote</QuoteAction>
+        </section>
 
         <div id="professional-services" className="mt-12 lg:mt-16">
           <h3 className="subsection-heading mb-8">Other Professional Services</h3>
