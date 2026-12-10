@@ -1,5 +1,3 @@
-import Image from 'next/image';
-import { ArrowUpRight } from 'lucide-react';
 import Dennis_Image    from './Images/Dennis'
 import MosesAvatar     from './Images/Moses'
 import Zakudimba_Logo  from './Images/Zakudimba'
@@ -84,28 +82,6 @@ const Testimonial = () => {
             </div>
           ))}
         </div>
-
-        <article id="auxano-farm" className="mt-6 grid overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm md:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]">
-          <div className="relative aspect-video bg-green-950 md:aspect-auto md:min-h-52">
-            <Image
-              src="/images/auxano-farm.webp"
-              alt=""
-              fill
-              sizes="(min-width: 768px) 320px, 100vw"
-              className="object-cover"
-            />
-          </div>
-          <div className="flex flex-col items-start justify-center p-5 sm:p-6 lg:p-8">
-            <p className="text-xs font-bold uppercase tracking-wide text-blue-700">Selected work · Web development</p>
-            <h3 className="mt-2 text-2xl font-extrabold tracking-tight text-slate-900">Auxano Farm</h3>
-            <p className="mt-2 max-w-prose text-sm leading-relaxed text-slate-600">
-              SkyView built a website for Auxano Farm to showcase its produce and poultry and help customers order online.
-            </p>
-            <a href="https://auxanofarm.online/" className="motion-link mt-4 inline-flex min-h-9 items-center gap-1.5 text-sm font-semibold text-blue-700 hover:underline">
-              Visit Auxano Farm <ArrowUpRight aria-hidden="true" className="motion-link-arrow size-4" />
-            </a>
-          </div>
-        </article>
 
       </div>
     </section>

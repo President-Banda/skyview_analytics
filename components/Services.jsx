@@ -1,4 +1,5 @@
 import { ClipboardCheck, Radar, ScanSearch, ShieldCheck } from 'lucide-react';
+import AuxanoSpotlight from './AuxanoSpotlight';
 import Shared_Hosting_Image from './Images/Shared'
 import Vps_Hosting_Image from './Images/Vps'
 import Ml_Hosting_Image from './Images/Ml'
@@ -299,12 +300,15 @@ const Services = () => {
         </div>
         <QuoteAction service="cloud-hosting">Request a cloud quote</QuoteAction>
 
-        <div id="development" data-reveal="" className="mt-12 lg:mt-16">
-          <h3 className="subsection-heading">Software &amp; Systems Development</h3>
-          <p className="section-intro mx-auto mb-8 max-w-2xl text-center">
-            Choose the starting point that fits your project. We can help define the scope and design a solution around your users and operations.
-          </p>
+        <div id="development" className="mt-12 lg:mt-16">
+          <div data-reveal="" className="mb-8">
+            <h3 className="subsection-heading">Software &amp; Systems Development</h3>
+            <p className="section-intro mx-auto max-w-2xl text-center">
+              Choose the starting point that fits your project. We can help define the scope and design a solution around your users and operations.
+            </p>
+          </div>
           <ServiceCards services={additionalServices.filter(({ path }) => path === 'development')} className="md:grid-cols-3" />
+          <AuxanoSpotlight />
           <QuoteAction service="development">Request a development quote</QuoteAction>
         </div>
 

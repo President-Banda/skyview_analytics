@@ -45,6 +45,10 @@
       transition: transform 160ms ease-out;
     }
 
+    .project-spotlight-image {
+      transition: transform 280ms ease-out;
+    }
+
     .motion-link:focus-visible .motion-link-arrow {
       transform: translateX(4px);
     }
@@ -52,6 +56,10 @@
     @media (hover: hover) {
       .motion-link:hover .motion-link-arrow {
         transform: translateX(4px);
+      }
+
+      .project-spotlight:hover .project-spotlight-image {
+        transform: scale(1.025);
       }
     }
   }
