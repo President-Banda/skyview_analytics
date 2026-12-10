@@ -1,12 +1,12 @@
 import Image from 'next/image';
-import { Check, Cloud, Cpu, Globe } from 'lucide-react';
+import { Check, ChevronDown, Cloud, Cpu, Globe } from 'lucide-react';
 
 const hostingPlans = [
   {
     title: 'Web Hosting',
     cover: '/images/hosting-web-cover.webp',
     Icon: Globe,
-    useCase: 'Ideal for startups, portfolios, and small business websites needing reliable online presence without infrastructure complexity.',
+    useCase: 'Websites, blogs, and online stores',
     features: [
       'Managed shared hosting environments',
       'Custom domain configuration & DNS management',
@@ -20,8 +20,8 @@ const hostingPlans = [
     title: 'VPS & Cloud Servers',
     cover: '/images/hosting-vps-cover.webp',
     Icon: Cloud,
-    popular: true,
-    useCase: 'Perfect for growing applications, SaaS products, and businesses requiring dedicated resources with full control and scalability.',
+    featured: true,
+    useCase: 'APIs, applications, and business systems',
     features: [
       'Dedicated virtual server environments',
       'Scalable compute & storage resources',
@@ -35,7 +35,7 @@ const hostingPlans = [
     title: 'AI / ML Infrastructure',
     cover: '/images/hosting-ai-cover.webp',
     Icon: Cpu,
-    useCase: 'Built for data science teams, AI startups, and enterprises running machine learning models, deep learning, and big data analytics.',
+    useCase: 'GPU workloads, model training, and deployment',
     features: [
       'GPU-accelerated compute infrastructure',
       'High-performance storage for large datasets',
@@ -47,46 +47,66 @@ const hostingPlans = [
   },
 ];
 
+function HostingFeatures({ features }) {
+  return (
+    <ul className="space-y-2 px-4 py-4 text-sm leading-snug text-neutral-700 lg:px-6 lg:pb-6">
+      {features.map((feature) => (
+        <li key={feature} className="flex items-start gap-2">
+          <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-blue-700" strokeWidth={2.3} />
+          <span>{feature}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export default function HostingPackages() {
   return (
-    <div data-reveal-group="" className="grid gap-4 md:grid-cols-3 md:gap-y-0 lg:gap-x-5">
-      {hostingPlans.map(({ title, cover, Icon, popular, useCase, features }) => (
-        <article
-          key={title}
-          data-reveal=""
-          className={`hosting-card group grid min-w-0 grid-rows-[auto_auto_1fr] overflow-hidden rounded-2xl border bg-white md:row-span-3 md:grid-rows-subgrid ${popular ? 'border-blue-500 ring-1 ring-blue-200' : 'border-slate-200'}`}
-        >
-          <div className="relative isolate flex min-h-44 flex-col justify-between gap-10 overflow-hidden bg-slate-900 p-4 sm:min-h-52 sm:p-5">
-            <Image
-              src={cover}
-              alt=""
-              fill
-              sizes="(min-width: 1360px) 425px, (min-width: 768px) 33vw, 100vw"
-              className="hosting-cover object-cover"
-            />
-            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/45 to-slate-950/5" />
-            <div aria-hidden="true" className="absolute inset-0 bg-slate-950/0 group-hover:bg-slate-950/20 motion-safe:transition-colors motion-safe:duration-300" />
-
-            <div className="relative flex flex-wrap items-start justify-between gap-2">
-              <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-full border border-white/35 bg-slate-950/80 text-white">
+    <div data-reveal="" className="overflow-hidden rounded-2xl border border-blue-200 bg-white">
+      <div className="hidden grid-cols-3 divide-x divide-blue-200 md:grid">
+        {hostingPlans.map(({ title, cover, Icon, featured, useCase, features }) => (
+          <article key={title} className="hosting-card row-span-3 grid min-w-0 grid-rows-subgrid">
+            <div className="relative isolate flex h-20 items-center overflow-hidden bg-slate-900 px-4 lg:px-6">
+              <Image
+                src={cover}
+                alt=""
+                fill
+                sizes="(min-width: 1360px) 432px, (min-width: 768px) 33vw, 0px"
+                className="hosting-cover object-cover"
+              />
+              <div aria-hidden="true" className={`absolute inset-0 bg-gradient-to-r ${featured ? 'from-blue-800 via-blue-800/60 to-slate-950/35' : 'from-slate-900 via-slate-900/65 to-slate-950/30'}`} />
+              <span aria-hidden="true" className="relative grid size-11 place-items-center rounded-xl border border-white/35 bg-slate-950/65 text-white">
                 <Icon className="size-5" strokeWidth={1.7} />
               </span>
-              {popular && <span className="rounded-full bg-blue-100 px-2.5 py-1 text-xs font-bold text-neutral-900">Most Popular</span>}
             </div>
-            <h4 className="relative text-balance text-2xl font-bold leading-tight tracking-tight text-white">{title}</h4>
-          </div>
 
-          <p className="mx-4 border-b border-slate-200 py-4 text-sm leading-relaxed text-neutral-600 sm:mx-5">{useCase}</p>
-          <ul className="space-y-2.5 p-4 text-sm leading-snug text-neutral-700 sm:p-5">
-            {features.map((feature) => (
-              <li key={feature} className="flex items-start gap-2.5">
-                <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-blue-700" strokeWidth={2.3} />
-                <span>{feature}</span>
-              </li>
-            ))}
-          </ul>
-        </article>
-      ))}
+            <div className={`border-b border-slate-200 px-4 py-4 lg:px-6 lg:py-5 ${featured ? 'bg-blue-100' : ''}`}>
+              <h4 className="text-xl font-bold leading-tight tracking-tight lg:text-2xl">{title}</h4>
+              <p className="mt-1.5 text-sm leading-snug text-neutral-600">{useCase}</p>
+            </div>
+
+            <HostingFeatures features={features} />
+          </article>
+        ))}
+      </div>
+
+      <div className="divide-y divide-blue-200 md:hidden">
+        {hostingPlans.map(({ title, Icon, featured, useCase, features }, index) => (
+          <details key={title} name="hosting-packages" open={index === 0} className="group">
+            <summary className={`flex min-h-[4.5rem] cursor-pointer list-none items-center gap-3 px-3 py-3 group-open:bg-blue-100 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-600 sm:px-4 [&::-webkit-details-marker]:hidden ${featured ? 'bg-blue-50' : ''}`}>
+              <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-xl bg-blue-200 text-blue-800">
+                <Icon className="size-5" strokeWidth={1.7} />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-base font-bold leading-snug tracking-tight">{title}</span>
+                <span className="mt-0.5 block text-xs leading-snug text-neutral-600">{useCase}</span>
+              </span>
+              <ChevronDown aria-hidden="true" className="size-4 shrink-0 text-blue-700 motion-safe:transition-transform group-open:rotate-180" />
+            </summary>
+            <HostingFeatures features={features} />
+          </details>
+        ))}
+      </div>
     </div>
   );
 }
