@@ -1,85 +1,9 @@
 import { ClipboardCheck, Radar, ScanSearch, ShieldCheck } from 'lucide-react';
-import Shared_Hosting_Image from './Images/Shared'
-import Vps_Hosting_Image from './Images/Vps'
-import Ml_Hosting_Image from './Images/Ml'
+import HostingPackages from './HostingPackages';
 import TrainingTopics from './TrainingTopics';
 import TrainingPackages from './TrainingPackages';
 import { serviceQuoteHref } from '@/lib/services';
 import { trainingCountryCount } from '@/lib/credentials';
-
-const CheckIcon = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
-    fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
-    className="shrink-0 text-slate-400 mt-0.5">
-    <path d="M20 6 9 17l-5-5" />
-  </svg>
-);
-
-const hostingPlans = [
-  {
-    title: "Web Hosting",
-    subtitle: "Monthly or yearly plans with cPanel, WHM, Coolify, or your choice of control panel.",
-    badge: null,
-    packageLabel: "Package 1",
-    icon: (
-      <svg className="size-8 text-blue-600" fill="none" viewBox="0 0 24 24" strokeWidth={1.8} stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 0 1 7.843 4.582M12 3a8.997 8.997 0 0 0-7.843 4.582m15.686 0A11.953 11.953 0 0 1 12 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0 1 21 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0 1 12 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 0 1 3 12c0-1.605.42-3.113 1.157-4.418" />
-      </svg>
-    ),
-    features: [
-      { label: "Managed shared hosting environments" },
-      { label: "Custom domain configuration & DNS management" },
-      { label: "Enterprise-grade SSD storage solutions" },
-      { label: "Optimized for WordPress & modern CMS platforms" },
-      { label: "Managed daily backups & recovery" },
-      { label: "Technical setup & ongoing maintenance support ⭐" },
-    ],
-    useCase: "Ideal for startups, portfolios, and small business websites needing reliable online presence without infrastructure complexity.",
-    Image: Shared_Hosting_Image,
-  },
-  {
-    title: "VPS & Cloud Servers",
-    subtitle: "Need more power and isolation? Get a fully managed private server tailored to you.",
-    badge: "Popular",
-    packageLabel: "Package 2",
-    icon: (
-      <svg className="size-8 text-blue-600" fill="none" viewBox="0 0 24 24" strokeWidth={1.8} stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 15a4.5 4.5 0 0 0 4.5 4.5H18a3.75 3.75 0 0 0 1.332-7.257 3 3 0 0 0-3.758-3.848 5.25 5.25 0 0 0-10.233 2.33A4.502 4.502 0 0 0 2.25 15Z" />
-      </svg>
-    ),
-    features: [
-      { label: "Dedicated virtual server environments" },
-      { label: "Scalable compute & storage resources" },
-      { label: "Custom server configurations & OS selection" },
-      { label: "Load balancing & traffic optimization" },
-      { label: "Continuous uptime monitoring & alerts" },
-      { label: "Expert DevOps support & system administration" },
-    ],
-    useCase: "Perfect for growing applications, SaaS products, and businesses requiring dedicated resources with full control and scalability.",
-    Image: Vps_Hosting_Image,
-  },
-  {
-    title: "AI / ML Infrastructure",
-    subtitle: "Exclusive environment for businesses running Machine Learning, AI, and Deep Learning workloads.",
-    badge: "Enterprise",
-    packageLabel: "Package 3",
-    icon: (
-      <svg className="size-8 text-blue-600" fill="none" viewBox="0 0 24 24" strokeWidth={1.8} stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 3v1.5M4.5 8.25H3m18 0h-1.5M4.5 12H3m18 0h-1.5m-15 3.75H3m18 0h-1.5M8.25 19.5V21M12 3v1.5m0 15V21m3.75-18v1.5m0 15V21m-9-1.5h10.5a2.25 2.25 0 0 0 2.25-2.25V6.75a2.25 2.25 0 0 0-2.25-2.25H6.75A2.25 2.25 0 0 0 4.5 6.75v10.5a2.25 2.25 0 0 0 2.25 2.25Zm.75-12h9v9h-9v-9Z" />
-      </svg>
-    ),
-    features: [
-      { label: "GPU-accelerated compute infrastructure" },
-      { label: "High-performance storage for large datasets" },
-      { label: "Pre-configured ML frameworks & libraries" },
-      { label: "Model training & deployment pipelines" },
-      { label: "Secure data handling & compliance support" },
-      { label: "Dedicated ML engineering consultation" },
-    ],
-    useCase: "Built for data science teams, AI startups, and enterprises running machine learning models, deep learning, and big data analytics.",
-    Image: Ml_Hosting_Image,
-  },
-];
 
 const additionalServices = [
   {
@@ -180,28 +104,25 @@ const securityExpertise = [
   { title: 'Monitoring & recovery', description: 'Security logging and alerts, patch management, backups, and disaster recovery.' },
 ];
 
-function ServiceCards({ services, className }) {
+function ServiceList({ services, className = '' }) {
   return (
-    <div
-      className={`grid gap-4 lg:gap-6 ${className}`}
-    >
+    <ul className={`grid border-b border-slate-200 ${className}`}>
       {services.map(({ icon, title, description }) => (
-        <div
-          key={title}
-          className="rounded-2xl border border-slate-200 bg-white p-5 lg:p-6"
-        >
-          <div className="mb-4 flex size-11 items-center justify-center rounded-xl bg-slate-50" aria-hidden="true">{icon}</div>
-          <h4 className="mb-2 text-base font-bold text-slate-900">{title}</h4>
-          <p className="text-sm leading-relaxed text-slate-600">{description}</p>
-        </div>
+        <li key={title} className="flex items-start gap-3.5 border-t border-slate-200 py-4 sm:gap-4 sm:py-5">
+          <span aria-hidden="true" className="mt-0.5 shrink-0">{icon}</span>
+          <div>
+            <h4 className="text-base font-extrabold text-slate-900">{title}</h4>
+            <p className="mt-1 text-sm leading-relaxed text-slate-600">{description}</p>
+          </div>
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }
 
-function QuoteAction({ service, children }) {
+function QuoteAction({ service, children, className = 'text-center' }) {
   return (
-    <div className="mt-6 text-center">
+    <div className={`mt-6 ${className}`}>
       <a href={serviceQuoteHref(service)} className="inline-flex min-h-11 items-center rounded-lg bg-blue-600 px-4 text-sm font-semibold text-white transition-colors hover:bg-blue-700">
         {children}
       </a>
@@ -238,73 +159,18 @@ const Services = () => {
           </p>
         </div>
 
-        {/* Hosting Packages Grid */}
-        <div className="grid gap-x-6 gap-y-8 md:grid-cols-3">
-          {hostingPlans.map((plan) => (
-            <div
-              key={plan.title}
-              className={`relative rounded-2xl border bg-white p-5 lg:p-6 ${
-                plan.badge === 'Popular'
-                  ? 'border-blue-600 ring-1 ring-blue-600'
-                  : 'border-slate-200'
-              }`}
-            >
-              {/* Popular Badge */}
-              {plan.badge === 'Popular' && (
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                  <span className="inline-block whitespace-nowrap rounded-full bg-blue-600 px-3 py-1 text-xs font-semibold text-white">
-                    Most Popular
-                  </span>
-                </div>
-              )}
-
-              {/* Icon */}
-              <div className="flex justify-center mb-4">
-                <div className="size-16 rounded-xl bg-blue-50 flex items-center justify-center">
-                  {plan.icon}
-                </div>
-              </div>
-
-              {/* Package Header */}
-              <div className="mb-4 text-center">
-                <h4 className="text-xl font-bold text-slate-900 mb-2">{plan.title}</h4>
-                {plan.packageLabel && (
-                  <span className="inline-block rounded bg-blue-50 px-2 py-0.5 text-xs font-semibold text-blue-700">
-                    {plan.packageLabel}
-                  </span>
-                )}
-                {plan.useCase && (
-                  <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                    {plan.useCase}
-                  </p>
-                )}
-              </div>
-
-              {/* Features */}
-              <ul className="space-y-2.5">
-                {plan.features.map((f, i) => (
-                  <li key={i} className="flex items-start gap-2">
-                    <CheckIcon />
-                    <span className="text-sm leading-snug text-slate-600">
-                      {f.label}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
+        <HostingPackages />
         <QuoteAction service="cloud-hosting">Request a cloud quote</QuoteAction>
 
-        <div id="development" className="subsection-divider">
-          <div data-reveal="" className="mb-8">
+        <div id="development" className="subsection-divider grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:gap-12">
+          <div data-reveal="">
             <h3 className="subsection-heading">Software &amp; Systems Development</h3>
             <p className="section-intro max-w-2xl">
               Choose the starting point that fits your project. We can help define the scope and design a solution around your users and operations.
             </p>
+            <QuoteAction service="development" className="text-left">Request a development quote</QuoteAction>
           </div>
-          <ServiceCards services={additionalServices.filter(({ path }) => path === 'development')} className="md:grid-cols-3" />
-          <QuoteAction service="development">Request a development quote</QuoteAction>
+          <ServiceList services={additionalServices.filter(({ path }) => path === 'development')} />
         </div>
 
         {/* ── Training ── */}
@@ -346,26 +212,28 @@ const Services = () => {
             </p>
           </div>
 
-          <ServiceCards services={securityServices} className="sm:grid-cols-2 xl:grid-cols-4" />
+          <div className="grid gap-5 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-8">
+            <ServiceList services={securityServices} className="sm:grid-cols-2 sm:gap-x-6" />
 
-          <div className="mt-6 rounded-xl bg-slate-900 p-5 text-white sm:p-6">
-            <h4 className="text-lg font-extrabold tracking-tight">Security engineering expertise</h4>
-            <dl className="mt-4 grid gap-4 sm:grid-cols-3 sm:gap-6">
-              {securityExpertise.map(({ title, description }) => (
-                <div key={title}>
-                  <dt className="text-sm font-bold text-blue-200">{title}</dt>
-                  <dd className="mt-1 text-sm leading-relaxed text-slate-200">{description}</dd>
-                </div>
-              ))}
-            </dl>
+            <div className="rounded-2xl bg-slate-900 p-5 text-white sm:p-6">
+              <h4 className="text-lg font-extrabold tracking-tight">Security engineering expertise</h4>
+              <dl className="mt-4 divide-y divide-slate-700">
+                {securityExpertise.map(({ title, description }) => (
+                  <div key={title} className="py-3 first:pt-0 last:pb-0">
+                    <dt className="text-sm font-bold text-blue-200">{title}</dt>
+                    <dd className="mt-1 text-sm leading-relaxed text-slate-200">{description}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
           </div>
 
           <QuoteAction service="cybersecurity">Request a cybersecurity quote</QuoteAction>
         </section>
 
         <div id="professional-services" className="subsection-divider">
-          <h3 className="subsection-heading mb-8">Other Professional Services</h3>
-          <ServiceCards services={additionalServices.filter(({ path }) => !path)} className="sm:grid-cols-2 lg:grid-cols-4" />
+          <h3 className="subsection-heading mb-6">Other Professional Services</h3>
+          <ServiceList services={additionalServices.filter(({ path }) => !path)} className="sm:grid-cols-2 sm:gap-x-10" />
         </div>
 
       </div>

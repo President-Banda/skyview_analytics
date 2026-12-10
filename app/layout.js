@@ -1,4 +1,5 @@
 import "./globals.css";
+import SiteMotion from "@/components/SiteMotion";
 
 export const metadata = {
   title: "SkyView Analytics Center | Cloud, Software, Training & Cybersecurity",
@@ -9,7 +10,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body><SiteMotion>{children}</SiteMotion></body>
     </html>
   );
 }

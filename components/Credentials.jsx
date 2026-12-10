@@ -1,5 +1,7 @@
-import { ArrowDown } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { certifications, otherCredentials, trainingCountryCount } from '@/lib/credentials';
+import CultureCarousel from './CultureCarousel';
+import CultureTrace from './CultureTrace';
 import AlbertImage from './Images/Albert';
 import Team from './Team';
 import SocialLink from './SocialLink';
@@ -24,56 +26,68 @@ export default function Credentials() {
   return (
     <section id="credentials" aria-labelledby="expertise-heading" className="site-section bg-white">
       <div className="site-container">
-        <h2 id="expertise-heading" className="section-heading section-header">Expertise You Can Trust</h2>
-
-        <article data-reveal="" className="grid overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm md:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:grid-cols-[minmax(0,23rem)_minmax(0,1fr)]">
-          <div className="relative aspect-[4/3] overflow-hidden bg-slate-800 md:aspect-auto md:min-h-[23rem]">
-            <AlbertImage sizes="(min-width: 1024px) 368px, (min-width: 768px) 40vw, 100vw" />
-          </div>
-          <div className="flex flex-col justify-center p-5 sm:p-8 lg:p-10">
-            <p className="mb-2 text-sm font-semibold text-blue-700">Founder, CEO and CTO</p>
-            <h3 className="text-3xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-4xl">Albert Banda</h3>
-            <p className="mt-3 max-w-xl text-pretty text-base leading-relaxed text-slate-600">
-              Albert leads SkyView’s engineering work across cloud infrastructure, DevOps, and backend systems.
-              He builds and runs platforms with automated deployments, monitoring, and recovery in mind. He also
-              teaches cloud engineering as a Champion AWS Authorized Instructor.
-            </p>
-
-            <dl className="mt-5 grid grid-cols-2 gap-4 border-y border-slate-100 py-4 sm:mt-6 sm:max-w-lg">
-              <div className="flex flex-col gap-1">
-                <dt className="order-last text-sm leading-snug text-slate-600">AWS and Linux Foundation certifications</dt>
-                <dd className="text-2xl font-extrabold leading-none text-slate-900">{certifications.length}</dd>
-              </div>
-              <div className="flex flex-col gap-1">
-                <dt className="order-last text-sm leading-snug text-slate-600">Countries reached through AWS training</dt>
-                <dd className="text-2xl font-extrabold leading-none text-slate-900">{trainingCountryCount}+</dd>
-              </div>
-            </dl>
-
-            <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
-              <a href="#credential-list" className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-blue-600 px-3 text-sm font-semibold text-white hover:bg-blue-700">
-                View credentials <ArrowDown aria-hidden="true" className="size-4" />
-              </a>
-              <div className="flex items-center gap-2">
-                <SocialLink platform="credly" owner="Albert Banda" href="https://www.credly.com/users/albert-banda" />
-                <SocialLink platform="linkedin" owner="Albert Banda" href="https://www.linkedin.com/in/albertbanda-tech/" />
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <Team />
-
-        <div id="credential-list" className="subsection-divider">
-          <h3 className="subsection-heading">Albert’s credentials</h3>
-          <p className="mb-6 mt-2 text-sm leading-relaxed text-slate-600">
-            {certifications.length + otherCredentials.length} credentials earned across certifications, instructor recognition, and training.
+        <div data-reveal="" className="section-header">
+          <h2 id="expertise-heading" className="section-heading">Expertise You Can Trust</h2>
+          <p className="section-intro">
+            At SkyView, engineering and continuous learning go together. We make time to practise, teach, and share what works.
           </p>
-          <div className="space-y-6">
-            <CredentialList title="AWS and Linux Foundation certifications" items={certifications} />
-            <CredentialList title="Additional credentials" items={otherCredentials} />
-          </div>
         </div>
+
+        <CultureTrace>
+          <CultureCarousel />
+
+          <section className="subsection-divider" aria-labelledby="founder-heading">
+            <h3 id="founder-heading" className="subsection-heading mb-5">Founder Spotlight</h3>
+            <article data-reveal="" className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+              <div className="grid md:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:grid-cols-[minmax(0,21rem)_minmax(0,1fr)]">
+                <div className="relative aspect-[4/3] overflow-hidden bg-slate-800 md:aspect-auto md:min-h-[21rem]">
+                  <AlbertImage sizes="(min-width: 1024px) 336px, (min-width: 768px) 40vw, 100vw" />
+                </div>
+                <div className="flex flex-col justify-center p-5 sm:p-8 lg:p-10">
+                  <p className="mb-2 text-sm font-semibold text-blue-700">Founder, CEO and CTO</p>
+                  <h4 className="text-3xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-4xl">Albert Banda</h4>
+                  <p className="mt-3 max-w-xl text-pretty text-base leading-relaxed text-slate-600">
+                    Albert leads SkyView’s engineering work across cloud infrastructure, DevOps, and backend systems.
+                    He builds and runs platforms with automated deployments, monitoring, and recovery in mind. He also
+                    teaches cloud engineering as a Champion AWS Authorized Instructor.
+                  </p>
+
+                  <dl className="mt-5 grid max-w-lg grid-cols-2 gap-4 border-y border-slate-100 py-4">
+                    <div className="flex flex-col gap-1">
+                      <dt className="order-last text-sm leading-snug text-slate-600">AWS and Linux Foundation certifications</dt>
+                      <dd className="text-2xl font-extrabold leading-none text-slate-900">{certifications.length}</dd>
+                    </div>
+                    <div className="flex flex-col gap-1">
+                      <dt className="order-last text-sm leading-snug text-slate-600">Countries reached through AWS training</dt>
+                      <dd className="text-2xl font-extrabold leading-none text-slate-900">{trainingCountryCount}+</dd>
+                    </div>
+                  </dl>
+
+                  <div className="mt-5 flex items-center gap-2">
+                    <SocialLink platform="credly" owner="Albert Banda" href="https://www.credly.com/users/albert-banda" />
+                    <SocialLink platform="linkedin" owner="Albert Banda" href="https://www.linkedin.com/in/albertbanda-tech/" />
+                  </div>
+                </div>
+              </div>
+
+              <details id="credential-list" className="group border-t border-slate-200 bg-slate-50">
+                <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-2 px-5 py-3 text-sm font-bold text-blue-800 hover:bg-blue-50 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-600 sm:px-8 [&::-webkit-details-marker]:hidden">
+                  View Albert’s credentials
+                  <ChevronDown aria-hidden="true" className="size-4 shrink-0 motion-safe:transition-transform group-open:rotate-180" />
+                </summary>
+                <div className="space-y-5 px-5 pb-5 sm:px-8 sm:pb-8">
+                  <p className="text-sm text-slate-600">
+                    {certifications.length + otherCredentials.length} credentials across certifications, instructor recognition, and training.
+                  </p>
+                  <CredentialList title="AWS and Linux Foundation certifications" items={certifications} />
+                  <CredentialList title="Additional credentials" items={otherCredentials} />
+                </div>
+              </details>
+            </article>
+          </section>
+
+          <Team />
+        </CultureTrace>
       </div>
     </section>
   );

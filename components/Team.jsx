@@ -37,22 +37,24 @@ export default function Team() {
   return (
     <section id="team" data-reveal="" aria-labelledby="team-heading" className="subsection-divider">
       <h3 id="team-heading" className="subsection-heading mb-5">Meet the Team</h3>
-      <div className="grid gap-3 min-[360px]:grid-cols-2 lg:grid-cols-4 lg:gap-4">
+      <ul className="grid border-b border-slate-200 md:grid-cols-2 md:gap-x-8 lg:gap-x-12">
         {members.map(({ Image, name, role, bio, linkedin }) => (
-          <article key={name} className="flex flex-col items-center rounded-2xl border border-slate-200 bg-white p-4 text-center lg:p-5">
-            <div className="mb-3 size-20 overflow-hidden rounded-full bg-slate-50">
+          <li key={name} className="flex items-start gap-4 border-t border-slate-200 py-5 lg:gap-5">
+            <div className="size-20 shrink-0 overflow-hidden rounded-full bg-slate-100">
               <Image />
             </div>
-            <h4 className="font-bold text-slate-900">{name}</h4>
-            <p className="mt-1 text-xs font-semibold text-blue-700">{role}</p>
-            <p className="mt-2 text-sm leading-relaxed text-slate-600">{bio}</p>
-            <div className="mt-auto flex flex-wrap justify-center gap-2 pt-3">
-              <SocialLink platform="linkedin" owner={name} href={linkedin} />
-              {!linkedin && <SocialLink platform="twitter" owner={name} />}
+            <div className="min-w-0">
+              <h4 className="text-lg font-extrabold leading-tight text-slate-900">{name}</h4>
+              <p className="mt-1 text-sm font-semibold text-blue-700">{role}</p>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">{bio}</p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                <SocialLink platform="linkedin" owner={name} href={linkedin} />
+                {!linkedin && <SocialLink platform="twitter" owner={name} />}
+              </div>
             </div>
-          </article>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   );
 }

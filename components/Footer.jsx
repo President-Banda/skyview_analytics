@@ -345,7 +345,7 @@ const Footer = () => {
                       { label: "About SkyView", href: "#hero" },
                       { label: "Cropcare case study", href: "#cropcare-case-study" },
                       { label: "Our Team",    href: "#team" },
-                      { label: "Credentials", href: "#credentials" },
+                      { label: "Expertise", href: "#credentials" },
                     ].map(item => (
                       <li key={item.label}>
                         <a href={item.href} className="text-slate-500 hover:text-blue-600 transition-colors">

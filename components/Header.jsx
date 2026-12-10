@@ -1,5 +1,6 @@
 import { ArrowRight } from 'lucide-react';
 import { certifications, trainingCountryCount } from '@/lib/credentials';
+import HeroHeading from './HeroHeading';
 import HomeImage from './Images/HomeImage';
 
 const stats = [
@@ -18,7 +19,7 @@ export default function Header() {
         <div className="absolute -left-24 bottom-0 size-[400px] rounded-full bg-indigo-100 opacity-40 blur-3xl" />
       </div>
 
-      <div data-reveal="" className="site-container py-10 sm:py-12 lg:py-14">
+      <div className="site-container py-10 sm:py-12 lg:py-14">
         <div className="grid items-center gap-8 md:grid-cols-2 lg:gap-12">
           <div>
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3 py-1.5">
@@ -26,10 +27,7 @@ export default function Header() {
               <span className="text-xs font-bold uppercase tracking-wide text-blue-700">Based in Lilongwe, Malawi</span>
             </div>
 
-            <h1 className="text-balance text-4xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
-              Professional technology services{' '}
-              <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">for your organisation</span>
-            </h1>
+            <HeroHeading />
 
             <p className="mt-5 max-w-prose text-pretty text-base leading-relaxed text-slate-600 sm:text-lg">
               SkyView Analytics Center provides cloud infrastructure, software development,
@@ -41,7 +39,7 @@ export default function Header() {
                 Explore Services <ArrowRight aria-hidden="true" className="motion-link-arrow size-4 shrink-0" />
               </a>
               <a href="#credentials" className="inline-flex items-center rounded-lg border border-slate-200 bg-white px-6 py-3 text-sm font-semibold text-slate-700 transition-colors hover:border-blue-300 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600">
-                View Credentials
+                View Our Expertise
               </a>
             </div>
           </div>
