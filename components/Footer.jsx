@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from 'react';
-import Footer_Image from './Images/Foooter'
+import FooterStrip from './FooterStrip';
 import SocialLink from './SocialLink';
 import { servicePaths, serviceQuoteHref } from '@/lib/services';
 
@@ -293,87 +293,7 @@ const Footer = () => {
         </section>
       </div>
 
-      {/* ── Footer strip ───────────────────────────────────────────────── */}
-      <footer className="border-t border-slate-100">
-        <div className="site-container py-10">
-          <div className="grid gap-8 lg:grid-cols-5 items-start">
-
-            <div className="relative h-36 sm:h-48 lg:col-span-2 lg:h-full lg:min-h-36">
-              <Footer_Image />
-            </div>
-
-            <div className="lg:col-span-3">
-              <div className="grid grid-cols-1 gap-8 sm:grid-cols-3">
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-widest text-neutral-600 mb-1">Call us</p>
-                  <a href="tel:+265887053883"
-                    className="block text-xl font-bold text-neutral-900 hover:text-blue-600 transition-colors">
-                    +265 887 053 883
-                  </a>
-                  <a href="mailto:info@skyviewanalytics.dev"
-                    className="inline-flex items-center gap-2 mt-1 group">
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-blue-50 border border-blue-200 text-[10px] font-bold uppercase tracking-wide text-blue-600 group-hover:bg-blue-100 transition-colors">
-                      <svg className="size-3" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
-                      </svg>
-                      e-mail
-                    </span>
-                    <span className="text-xs text-neutral-500 group-hover:text-blue-600 transition-colors">Albert Banda</span>
-                  </a>
-                  <ul className="mt-3 space-y-1 text-sm text-neutral-500">
-                    <li>Mon – Fri: 8 am – 5 pm</li>
-                    <li>Sat – Sun: 9 am – 3 pm</li>
-                  </ul>
-                </div>
-
-                <div>
-                  <p className="font-semibold text-neutral-900 mb-4">Services</p>
-                  <ul className="space-y-2 text-sm">
-                    {servicePaths.map(({ id, label }) => (
-                      <li key={id}>
-                        <a href={`#${id}`} className="text-neutral-500 hover:text-blue-600 transition-colors">{label}</a>
-                      </li>
-                    ))}
-                    <li><a href="#professional-services" className="text-neutral-500 hover:text-blue-600 transition-colors">Other professional services</a></li>
-                  </ul>
-                </div>
-
-                <div>
-                  <p className="font-semibold text-neutral-900 mb-4">Company</p>
-                  <ul className="space-y-2 text-sm">
-                    {[
-                      { label: "About SkyView", href: "#hero" },
-                      { label: "Cropcare case study", href: "#cropcare-case-study" },
-                      { label: "Expertise", href: "#credentials" },
-                      { label: "Our Team", href: "#team" },
-                    ].map(item => (
-                      <li key={item.label}>
-                        <a href={item.href} className="text-neutral-500 hover:text-blue-600 transition-colors">
-                          {item.label}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                  <ul className="mt-3 flex flex-wrap gap-2">
-                    {companySocialLinks.map(({ platform, href }) => (
-                      <li key={platform}>
-                        <SocialLink platform={platform} owner="SkyView Analytics Center" href={href} />
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-
-              <div className="mt-8 border-t border-slate-100 pt-6">
-                <p className="text-xs text-neutral-500">
-                  &copy; {new Date().getFullYear()} SkyView Analytics Center. All rights reserved.
-                </p>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </footer>
+      <FooterStrip socialLinks={companySocialLinks} />
     </div>
   );
 };

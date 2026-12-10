@@ -25,10 +25,10 @@ const platforms = {
   facebook: { Icon: Facebook, name: 'Facebook' },
 };
 
-export default function SocialLink({ platform, owner, href, newTab }) {
+export default function SocialLink({ platform, owner, href, newTab, onDark = false }) {
   const { Icon, name } = platforms[platform];
   const label = `${owner} on ${name}`;
-  const buttonClass = `inline-flex h-11 shrink-0 items-center justify-center rounded-lg bg-slate-100 ${Icon ? 'w-11' : 'px-3'}`;
+  const buttonClass = `inline-flex h-11 shrink-0 items-center justify-center ${onDark ? 'rounded-full border border-white/20' : 'rounded-lg bg-slate-100'} ${Icon ? 'w-11' : 'px-3'}`;
   const mark = Icon
     ? <Icon aria-hidden="true" className="size-5" />
     : <span aria-hidden="true" className="text-base font-bold tracking-tight">{name}</span>;
@@ -49,7 +49,7 @@ export default function SocialLink({ platform, owner, href, newTab }) {
       title={label}
       target={newTab ? '_blank' : undefined}
       rel={newTab ? 'noopener noreferrer' : undefined}
-      className={`${buttonClass} text-blue-700 hover:bg-blue-100 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600`}
+      className={`${buttonClass} ${onDark ? 'text-blue-100 hover:bg-white/10 hover:text-white focus-visible:outline-blue-300' : 'text-blue-700 hover:bg-blue-100 focus-visible:outline-blue-600'} transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2`}
     >
       {mark}
     </a>
