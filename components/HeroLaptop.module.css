@@ -208,7 +208,7 @@
   }
 }
 
-@media (width < 768px), (height < 650px), (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) {
   .screen {
     transform: rotateX(-22deg) !important;
   }

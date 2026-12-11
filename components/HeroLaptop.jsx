@@ -1,9 +1,21 @@
 'use client';
 
-import { useRef } from 'react';
+import { useRef, useSyncExternalStore } from 'react';
 import Image from 'next/image';
 import { motion, useScroll, useSpring, useTransform } from 'motion/react';
 import styles from './HeroLaptop.module.css';
+
+const stickyLayoutQuery = '(min-width: 768px) and (min-height: 650px)';
+
+function subscribeToStickyLayout(onChange) {
+  const query = window.matchMedia(stickyLayoutQuery);
+  query.addEventListener('change', onChange);
+  return () => query.removeEventListener('change', onChange);
+}
+
+function getStickyLayout() {
+  return window.matchMedia(stickyLayoutQuery).matches;
+}
 
 const keyboard = [
   ['esc', 'F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7', 'F8', 'F9', 'F10', 'F11', 'F12', '●'],
@@ -47,7 +59,12 @@ function LaptopDeck() {
 
 export default function HeroLaptop({ children }) {
   const trackRef = useRef(null);
-  const { scrollYProgress } = useScroll({ target: trackRef, offset: ['start 80px', 'end 80px'] });
+  const deviceRef = useRef(null);
+  const stickyLayout = useSyncExternalStore(subscribeToStickyLayout, getStickyLayout, () => true);
+  const { scrollYProgress } = useScroll({
+    target: stickyLayout ? trackRef : deviceRef,
+    offset: stickyLayout ? ['start 80px', 'end 80px'] : ['start 65%', 'center 50%'],
+  });
 
   const progress = useSpring(scrollYProgress, { stiffness: 190, damping: 28, skipInitialAnimation: true });
   const rotateX = useTransform(progress, [0, 0.3, 0.66, 0.98], [-163, -108, -22, 0]);
@@ -63,7 +80,7 @@ export default function HeroLaptop({ children }) {
       <div ref={trackRef} className={styles.track} aria-hidden="true" />
       <div className={`site-container grid items-center gap-7 py-10 sm:py-12 md:grid-cols-2 lg:gap-12 lg:py-14 ${styles.sticky}`}>
         {children}
-        <figure className={styles.device}>
+        <figure ref={deviceRef} className={styles.device}>
           <motion.div
             aria-hidden="true"
             className={styles.deck}
