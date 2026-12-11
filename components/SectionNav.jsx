@@ -1,40 +1,16 @@
 "use client";
-import { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
 import { homepageSections } from '@/lib/homepage-navigation';
 
 const waypointTransition = { type: 'spring', visualDuration: 0.26, bounce: 0 };
 
-export default function SectionNav() {
-  const [active,  setActive]  = useState('hero');
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const targets = homepageSections.map(({ id }) => document.getElementById(id)).filter(Boolean);
-    const onScroll = () => {
-      const readingLine = Math.max(96, window.innerHeight * 0.22);
-      const current = targets.findLast((target) => target.getBoundingClientRect().top <= readingLine);
-      setActive(current?.id ?? 'hero');
-      setVisible(window.scrollY > 200);
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    onScroll();
-
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-    };
-  }, []);
-
-  if (!visible) return null;
-
+export default function SectionNav({ active }) {
   const onDark = active === 'media-gallery';
   const activeLabel = onDark ? 'text-blue-300' : 'text-blue-600';
   const idleLabel = onDark ? 'text-neutral-300' : 'text-neutral-500';
 
   return (
-    <motion.nav layoutRoot className="fixed right-5 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-end gap-4 min-[1600px]:flex" aria-label="Page sections">
+    <motion.nav layoutRoot className="fixed right-5 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-end gap-4 2xl:flex" aria-label="Page sections">
       {homepageSections.map(({ id, label }) => {
         const isActive = active === id;
         return (

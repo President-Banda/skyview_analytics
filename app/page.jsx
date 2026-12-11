@@ -9,7 +9,6 @@ import ClientWork   from "@/components/ClientWork";
 import CoreValues   from "@/components/CoreValues";
 import Footer       from "@/components/Footer";
 import ScrollProgress from "@/components/ScrollProgress";
-import SectionNav   from "@/components/SectionNav";
 import BackToTop    from "@/components/BackToTop";
 import SectionReveals from "@/components/SectionReveals";
 import SectionMagnet from "@/components/SectionMagnet";
@@ -20,7 +19,6 @@ export default function Home() {
       <SectionReveals />
       <SectionMagnet />
       <ScrollProgress />
-      <SectionNav />
       <BackToTop />
       <Navbar />
       <main>

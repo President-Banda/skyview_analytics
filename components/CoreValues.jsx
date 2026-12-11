@@ -106,36 +106,42 @@ const values = [
   {
     title: 'Crafted Expertise',
     description: 'We design cloud and machine learning infrastructure around your workloads, budget, and operating needs.',
+    Icon: Cloud,
     Scene: ExpertiseScene,
     span: 'lg:col-span-5',
   },
   {
     title: 'Always Reliable',
     description: 'We plan for uptime, redundancy, security, and recovery so you can keep critical services running.',
+    Icon: ShieldCheck,
     Scene: ReliabilityScene,
     span: 'lg:col-span-4',
   },
   {
     title: 'Extended Support',
     description: 'Our commitment extends far beyond the sale. We offer ongoing guided support, proactive monitoring, and hands-on assistance to ensure you achieve your goals.',
+    Icon: Headphones,
     Scene: SupportScene,
     span: 'lg:col-span-3',
   },
   {
     title: 'Innovation-Driven',
     description: 'We keep our cloud, AI, and DevOps skills current and choose tools that fit the work.',
+    Icon: Zap,
     Scene: InnovationScene,
     span: 'lg:col-span-3',
   },
   {
     title: 'Client-First Mindset',
     description: 'Every decision starts with your success. We listen deeply, propose honestly, and build solutions that fit your budget, timeline, and long-term vision.',
+    Icon: Handshake,
     Scene: ClientScene,
     span: 'lg:col-span-4',
   },
   {
     title: 'Locally Rooted, Globally Skilled',
     description: 'From Lilongwe, we bring cloud and AI expertise to organisations in Malawi and internationally.',
+    Icon: Globe2,
     Scene: GlobalScene,
     span: 'lg:col-span-5',
     dark: true,
@@ -154,7 +160,7 @@ export default function CoreValues() {
         </div>
 
         <ul data-reveal-group="" className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-12">
-          {values.map(({ title, description, Scene, span, dark }) => (
+          {values.map(({ title, description, Icon, Scene, span, dark }) => (
             <li
               key={title}
               data-reveal=""
@@ -163,13 +169,18 @@ export default function CoreValues() {
             >
               <div
                 aria-hidden="true"
-                className={`grid h-32 place-items-center overflow-hidden bg-gradient-to-br px-5 sm:h-36 lg:h-40 ${dark ? 'from-slate-900 to-slate-950 ' + styles.darkPanel : 'from-blue-50 to-blue-100/80 ' + styles.lightPanel}`}
+                className={`hidden h-36 place-items-center overflow-hidden bg-gradient-to-br px-5 sm:grid lg:h-40 ${dark ? 'from-slate-900 to-slate-950 ' + styles.darkPanel : 'from-blue-50 to-blue-100/80 ' + styles.lightPanel}`}
               >
                 <Scene />
               </div>
-              <div className="p-4 sm:p-5 lg:px-6">
-                <h3 className="text-balance text-lg font-bold leading-tight tracking-tight sm:text-xl">{title}</h3>
-                <p className={`mt-2 text-sm leading-relaxed ${dark ? 'text-neutral-300' : 'text-neutral-600'}`}>{description}</p>
+              <div className="flex items-start gap-3 p-4 sm:block sm:p-5 lg:px-6">
+                <span aria-hidden="true" className={`grid size-10 shrink-0 place-items-center rounded-xl sm:hidden ${dark ? 'bg-blue-400/15 text-blue-200' : 'bg-blue-50 text-blue-700'}`}>
+                  <Icon className="size-5" strokeWidth={1.7} />
+                </span>
+                <div className="min-w-0">
+                  <h3 className="text-balance text-lg font-bold leading-tight tracking-tight sm:text-xl">{title}</h3>
+                  <p className={`mt-1.5 text-sm leading-relaxed sm:mt-2 ${dark ? 'text-neutral-300' : 'text-neutral-600'}`}>{description}</p>
+                </div>
               </div>
             </li>
           ))}
