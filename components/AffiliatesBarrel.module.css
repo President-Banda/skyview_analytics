@@ -1,7 +1,7 @@
 .stage {
   --panel-width: clamp(9rem, 24vw, 15rem);
   --panel-height: clamp(12rem, 30vw, 20rem);
-  --barrel-radius: calc(var(--panel-width) * 1.37);
+  --barrel-radius: calc(var(--panel-width) * var(--barrel-radius-factor));
   position: relative;
   height: clamp(19rem, 39vw, 29rem);
   overflow: clip;
@@ -67,6 +67,7 @@
 .face {
   display: grid;
   grid-template-rows: 1fr auto;
+  text-align: left;
   background: radial-gradient(ellipse at 46% 36%, rgb(var(--panel-blue)), rgb(var(--panel-ink)) 78%);
   color: white;
   box-shadow: 0 14px 34px rgb(0 0 0 / 25%);
@@ -77,16 +78,11 @@
   outline-offset: 4px;
 }
 
-.mark,
-.brandedMark {
+.brandedMark,
+.upcomingMark {
   display: grid;
   place-items: center;
   min-width: 0;
-}
-
-.mark {
-  color: #d9e8f9;
-  background-image: repeating-radial-gradient(circle at center, transparent 0 21px, rgb(255 255 255 / 12%) 22px 23px, transparent 24px 34px);
 }
 
 .brandedMark {
@@ -94,9 +90,17 @@
   background: #e0f2fe;
 }
 
+.upcomingMark {
+  color: #d9e8f9;
+  background-image: repeating-radial-gradient(circle at center, transparent 0 21px, rgb(255 255 255 / 12%) 22px 23px, transparent 24px 34px);
+}
+
 .logo {
   width: 100%;
   height: auto;
+}
+
+.logo[data-white-matte='true'] {
   mix-blend-mode: multiply;
 }
 
