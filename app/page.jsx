@@ -5,6 +5,7 @@ import Services     from "@/components/Services";
 import MediaGallery from "@/components/MediaGallery";
 import Credentials  from "@/components/Credentials";
 import Affiliates from "@/components/Affiliates";
+import AwsCertifications from "@/components/AwsCertifications";
 import ClientWork   from "@/components/ClientWork";
 import CoreValues   from "@/components/CoreValues";
 import Footer       from "@/components/Footer";
@@ -26,6 +27,7 @@ export default function Home() {
         <ServicePaths />
         <CoreValues />
         <HeroProof />
+        <AwsCertifications />
         <Services />
         <MediaGallery />
         <ClientWork />
