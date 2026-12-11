@@ -77,22 +77,27 @@
   outline-offset: 4px;
 }
 
-.mark {
-  position: relative;
+.mark,
+.brandedMark {
   display: grid;
   place-items: center;
+  min-width: 0;
+}
+
+.mark {
   color: #d9e8f9;
   background-image: repeating-radial-gradient(circle at center, transparent 0 21px, rgb(255 255 255 / 12%) 22px 23px, transparent 24px 34px);
 }
 
+.brandedMark {
+  isolation: isolate;
+  background: #e0f2fe;
+}
+
 .logo {
-  position: relative;
-  width: min(75%, 9rem);
-  height: 4.5rem;
-  padding: 0.6rem;
-  border-radius: 0.6rem;
-  background: white;
-  object-fit: contain;
+  width: 100%;
+  height: auto;
+  mix-blend-mode: multiply;
 }
 
 .panelLabel {

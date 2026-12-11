@@ -9,7 +9,7 @@ export default function Affiliates() {
           <p className="section-intro">
             We bring in sister companies when a project needs expertise or capacity beyond our team. Written agreements guide how we work together and endorse one another.
           </p>
-          <p className="mt-2 text-sm text-neutral-600">Sample profiles for preview.</p>
+          <p className="mt-2 text-sm text-neutral-600">The carousel also includes sample profiles.</p>
         </div>
         <DeferredAffiliates />
       </div>

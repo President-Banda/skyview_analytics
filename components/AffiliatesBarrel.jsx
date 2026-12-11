@@ -2,12 +2,12 @@
 
 import { useRef, useState } from 'react';
 import Image from 'next/image';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Cloud, Code2, GraduationCap, Handshake, Layers3, Network, ShieldCheck, Workflow } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Cloud, GraduationCap, Handshake, Layers3, Network, ShieldCheck, Workflow } from 'lucide-react';
 import { motion, useReducedMotion, useSpring } from 'motion/react';
 import { affiliates } from '@/lib/affiliates';
 import styles from './AffiliatesBarrel.module.css';
 
-const icons = { cloud: Cloud, software: Code2, security: ShieldCheck, data: Workflow, training: GraduationCap, design: Layers3, network: Network, delivery: Handshake };
+const icons = { cloud: Cloud, security: ShieldCheck, data: Workflow, training: GraduationCap, design: Layers3, network: Network, delivery: Handshake };
 const degreesPerPanel = 360 / affiliates.length;
 const degreesPerPixel = 0.28;
 const controlClass = 'grid size-11 shrink-0 place-items-center rounded-full border border-slate-300 bg-white text-neutral-900 hover:border-blue-600 hover:text-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600';
@@ -64,7 +64,10 @@ export default function AffiliatesBarrel() {
       event.preventDefault();
       return;
     }
-    selectAffiliate(index);
+    if (index !== activeIndex) {
+      event.preventDefault();
+      selectAffiliate(index);
+    }
   }
 
   return (
@@ -91,9 +94,17 @@ export default function AffiliatesBarrel() {
                       onClick={(event) => handlePanelClick(event, index)}
                       className={styles.face}
                     >
-                      <span className={styles.mark} aria-hidden="true">
+                      <span className={logo ? styles.brandedMark : styles.mark} aria-hidden="true">
                         {logo ? (
-                          <Image src={logo} alt="" width={140} height={72} draggable={false} className={styles.logo} />
+                          <Image
+                            src={logo}
+                            alt=""
+                            width={1214}
+                            height={658}
+                            sizes="(max-width: 600px) 144px, (max-width: 1000px) 24vw, 240px"
+                            draggable={false}
+                            className={styles.logo}
+                          />
                         ) : <Icon className="size-12 sm:size-16" strokeWidth={1.3} />}
                       </span>
                       <span className={styles.panelLabel}>
@@ -113,6 +124,7 @@ export default function AffiliatesBarrel() {
       <div id="affiliate-details" className="flex min-h-40 flex-wrap items-start justify-between gap-x-8 gap-y-4 p-5 sm:p-6 lg:flex-nowrap lg:items-center">
         <div className="min-w-0 max-w-3xl">
           <div aria-live="polite" aria-atomic="true">
+            {!active.href && <p className="mb-1 text-xs font-medium text-neutral-600">Sample profile</p>}
             <h3 className="text-xl font-bold leading-tight text-neutral-950">{active.name}</h3>
             <p className="mt-1.5 text-sm leading-relaxed text-neutral-600">{active.description}</p>
           </div>
